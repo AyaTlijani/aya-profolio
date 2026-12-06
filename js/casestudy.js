@@ -28,7 +28,7 @@
     { id: "querypilot", git: "https://github.com/AyaTlijani/querypilot", img: ["querypilot-1.png", "querypilot-2.png", "querypilot-3.png"] },
     { id: "smartroute", git: "https://github.com/AyaTlijani/SmartRoute", img: ["smartroute-1.png", "smartroute-2.png", "smartroute-3.png", "smartroute-4.png", "smartroute-5.png"] },
     { id: "artisan", git: "", img: ["artisanconnect-1.png", "artisanconnect-2.png", "artisanconnect-3.png"] },
-    { id: "dentia", git: "https://github.com/Baal-B/dentiaMVP", img: [], card: true, tools: ["React", "FastAPI", "Supabase", "RAG", "Ollama", "n8n"] },
+    { id: "dentia", git: "https://github.com/Baal-B/dentiaMVP", img: ["dentia-1.jpg", "dentia-2.jpg", "dentia-3.jpg", "dentia-4.jpg"], video: "dentia-demo.mp4", card: true, tools: ["React", "FastAPI", "Supabase", "RAG", "Ollama", "n8n"] },
     { id: "fraud", git: "https://github.com/AyaTlijani/Fraudexai", img: [], card: true, tools: ["PyTorch", "SHAP", "SMOTE", "FastAPI", "WebSocket", "Angular"] }
   ];
 
@@ -315,7 +315,8 @@
   const section = document.getElementById("projects");
   function cardHTML(p, n) {
     const t = T[lang()][p.id];
-    return `<div class="project-content">
+    const thumb = p.img.length ? `<button type="button" class="project-thumb cs-thumb" data-cs="${p.id}" aria-label="${esc(t.name)}"><span class="project-thumb-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/${p.img[0]}" alt="${esc(t.name)}" loading="lazy" decoding="async"><span class="project-thumb-chip" aria-hidden="true">${String(p.img.length + (p.video ? 1 : 0)).padStart(2, "0")} ↗</span></button>` : "";
+    return thumb + `<div class="project-content">
       <div class="project-topline"><span class="project-number">${String(n).padStart(2, "0")}</span><span class="project-type">${esc(t.type)}</span></div>
       <h3>${esc(t.name)}</h3>
       <p class="project-sub">${esc(t.sub)}</p>
@@ -335,7 +336,7 @@
       let el = section.querySelector(`.cs-new[data-cs="${p.id}"]`);
       if (!el) {
         el = document.createElement("article");
-        el.className = "project-card lavender-project cs-new";
+        el.className = "project-card lavender-project cs-new" + (p.img.length ? " has-thumb" : "");
         el.dataset.cs = p.id;
         (section.querySelector(".cs-new:last-of-type") || last).after(el);
       }
@@ -370,7 +371,8 @@
         b.type = "button";
         b.className = "view-photos-button cs-open";
         b.dataset.cs = id;
-        actions.prepend(b);
+        const shots = actions.querySelector(".view-photos-button[data-gallery]");
+        if (shots) shots.after(b); else actions.prepend(b);
       }
       b.innerHTML = `<span>▶</span> ${UI[lang()].open} <b>↗</b>`;
     });
@@ -378,7 +380,7 @@
 
   if (section) {
     section.addEventListener("click", (e) => {
-      const b = e.target.closest(".cs-open");
+      const b = e.target.closest(".cs-open, .cs-thumb");
       if (b) open(b.dataset.cs);
     });
   }
