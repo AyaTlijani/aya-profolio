@@ -391,6 +391,7 @@
     if (ov.classList.contains("open") && cur) render();
   }
 
+  window.AyaCS = { P, T, lang, open, esc };
   new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   refresh();
 })();
