@@ -23,10 +23,13 @@
     }
   };
 
-  const reel = document.createElement("div");
-  reel.className = "reel";
-  const heading = section.querySelector(".section-heading");
-  (heading || section.firstElementChild).after(reel);
+  let reel = section.querySelector(".reel");
+  if (!reel) {
+    reel = document.createElement("div");
+    reel.className = "reel";
+    const heading = section.querySelector(".section-heading");
+    (heading || section.firstElementChild).after(reel);
+  }
   section.classList.add("reel-on");
 
   const io = "IntersectionObserver" in window ? new IntersectionObserver(onSee, { threshold: 0.45 }) : null;

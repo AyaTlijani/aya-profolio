@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="css/polish.css?v=202612062230">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap">
-  <link rel="stylesheet" href="css/pixel.css?v=202612062300">
+  <link rel="stylesheet" href="css/pixel.css?v=202612062320">
 
   <script>
     /* Apply the saved theme before the page paints (no flash). */
@@ -718,570 +718,97 @@
 
       </div>
 
-      <!-- SCILIT -->
 
-      <article class="project-card lavender-project has-thumb">
-
-        <button
-          type="button"
-          class="project-thumb"
-          data-gallery="scilit"
-          aria-label="SciLit — open screenshots"
-        >
-          <span class="project-thumb-bar" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <img
-            src="assets/scilit-1.png"
-            alt="SciLit home page"
-            loading="lazy"
-            decoding="async"
-          >
-          <span class="project-thumb-chip" aria-hidden="true">04 ↗</span>
-        </button>
-
-        <div class="project-content">
-
-          <div class="project-topline">
-
-            <span class="project-number">
-              01
-            </span>
-
-            <span
-              class="project-type"
-              data-i18n="projects.scilit.type"
-            >
-              NLP · RAG · LLM
-            </span>
-
-          </div>
-
-          <h3>
-            SciLit
-          </h3>
-
-          <p
-            class="project-sub"
-            data-i18n="projects.scilit.sub"
-          >
-            RAG System for Verified Literature Reviews.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.scilit.description1"
-          >
-            Built an end-to-end RAG system that answers research questions over 1,109 NLP papers, combining hybrid retrieval (BM25 + dense embeddings) with a local LLM that writes cited literature reviews.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.scilit.description2"
-          >
-            Added an automatic fact-checking step that verifies every generated sentence against the source papers: 95% of sentences pass, each linked to its exact source.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.scilit.description3"
-          >
-            Fine-tuned SciBERT for scientific sentence classification (0.749 macro-F1) and reproduced a published benchmark result (0.855 F1).
-          </p>
-
-          <div class="tools-label">
-
-            <span data-i18n="projects.techStack">
-              TECH STACK
-            </span>
-
-            <span>✦</span>
-
-          </div>
-
-          <div class="project-tools">
-            <span>Python</span>
-            <span>PyTorch</span>
-            <span>Hugging Face</span>
-            <span>RAG</span>
-            <span>LLMs</span>
-            <span>FastAPI</span>
-          </div>
-
-          <div class="project-actions">
-
-            <button
-              class="view-photos-button"
-              type="button"
-              data-gallery="scilit"
-            >
-              <span>✦</span>
-              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
-              <b>04 ↗</b>
-            </button>
-
-            <a
-              class="view-photos-button"
-              href="https://github.com/AyaTlijani/SciLit"
-              target="_blank"
-              rel="noopener"
-            >
-              <span>✦</span>
-              GITHUB
-              <b>↗</b>
-            </a>
-
-          </div>
-
+      <div class="reel">
+      <p class="reel-intro">Every project below answers the same question: how do you build AI people can trust? Scroll through the chapters, and open any case study for the full story.</p><article class="chapter" data-id="scilit">
+        <div class="reel-media slides"><span class="reel-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/scilit-1.png" alt="SciLit · Screenshot 1" loading="lazy" class="on"><img src="assets/scilit-2.png" alt="SciLit · Screenshot 2" loading="lazy" class=""><img src="assets/scilit-3.png" alt="SciLit · Screenshot 3" loading="lazy" class=""><img src="assets/scilit-4.png" alt="SciLit · Screenshot 4" loading="lazy" class=""><span class="reel-dots"><button type="button" data-a="dot" data-k="0" aria-label="Screenshot 1" class="on"></button><button type="button" data-a="dot" data-k="1" aria-label="Screenshot 2" class=""></button><button type="button" data-a="dot" data-k="2" aria-label="Screenshot 3" class=""></button><button type="button" data-a="dot" data-k="3" aria-label="Screenshot 4" class=""></button></span></div>
+        <div class="reel-text">
+          <p class="reel-num">Chapter 1 / 7</p>
+          <h3>SciLit</h3>
+          <p class="reel-sub">Verified literature-review assistant</p>
+          <p class="reel-boss"><b>The problem</b> AI that invents its sources</p>
+          <p class="reel-pitch">SciLit finds the right papers, reads them, plans the review, then writes it. Every sentence is then checked against the exact passage it cites: if the source doesn't support it, it's removed.</p>
+          <div class="reel-score"><b>0 / 1,202</b><span>fabricated citations across the test</span></div>
+          <div class="reel-actions"><button type="button" class="view-photos-button cs-open" data-a="open">▶ CASE STUDY</button><a class="view-photos-button" href="https://github.com/AyaTlijani/SciLit" target="_blank" rel="noopener">GITHUB ↗</a></div>
         </div>
-
       </article>
-
-      <!-- MIMO -->
-
-      <article class="project-card blue-project has-thumb">
-
-        <button
-          type="button"
-          class="project-thumb"
-          data-gallery="mimo"
-          aria-label="MIMO — open screenshots"
-        >
-          <span class="project-thumb-bar" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <img
-            src="assets/mimo-1.jpg"
-            alt="MIMO home screen"
-            loading="lazy"
-            decoding="async"
-          >
-          <span class="project-thumb-chip" aria-hidden="true">05 ↗</span>
-        </button>
-
-        <div class="project-content">
-
-          <div class="project-topline">
-
-            <span class="project-number">
-              02
-            </span>
-
-            <span
-              class="project-type"
-              data-i18n="projects.mimo.type"
-            >
-              AI AGENT · VOICE · DESKTOP APP
-            </span>
-
-          </div>
-
-          <h3>
-            MIMO
-          </h3>
-
-          <p
-            class="project-sub"
-            data-i18n="projects.mimo.sub"
-          >
-            Local Voice-Controlled AI Desktop Companion.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.mimo.description1"
-          >
-            Designed and built a fully local desktop AI companion you talk to by voice: “Hey MIMO” wake word, speech recognition (faster-whisper), neural text-to-speech (Piper) and a tool-calling LLM (Ollama), with no cloud.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.mimo.description2"
-          >
-            Built a secure LLM agent with least-privilege tools (web search, music, timers, games), URL validation and an action audit log, so the model can never touch the user’s files or system.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.mimo.description3"
-          >
-            Created an original animated character with 12 event-driven moods in a cozy lofi room, plus focus timers, three mini-games and 71 automated tests.
-          </p>
-
-          <div class="tools-label">
-
-            <span data-i18n="projects.techStack">
-              TECH STACK
-            </span>
-
-            <span>✦</span>
-
-          </div>
-
-          <div class="project-tools">
-            <span>Electron</span>
-            <span>React</span>
-            <span>TypeScript</span>
-            <span>Python</span>
-            <span>FastAPI</span>
-            <span>Ollama</span>
-            <span>Whisper</span>
-          </div>
-
-          <div class="project-actions">
-
-            <button
-              class="view-photos-button"
-              type="button"
-              data-gallery="mimo"
-            >
-              <span>✦</span>
-              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
-              <b>05 ↗</b>
-            </button>
-
-            <a
-              class="view-photos-button demo-button"
-              href="assets/mimo-demo.mp4"
-              target="_blank"
-              rel="noopener"
-            >
-              <span>▶</span>
-              <em data-i18n="projects.watchDemo">WATCH DEMO</em>
-              <b>↗</b>
-            </a>
-
-          </div>
-
+      <article class="chapter flip" data-id="querypilot">
+        <div class="reel-media slides"><span class="reel-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/querypilot-1.png" alt="QueryPilot · Screenshot 1" loading="lazy" class="on"><img src="assets/querypilot-2.png" alt="QueryPilot · Screenshot 2" loading="lazy" class=""><img src="assets/querypilot-3.png" alt="QueryPilot · Screenshot 3" loading="lazy" class=""><span class="reel-dots"><button type="button" data-a="dot" data-k="0" aria-label="Screenshot 1" class="on"></button><button type="button" data-a="dot" data-k="1" aria-label="Screenshot 2" class=""></button><button type="button" data-a="dot" data-k="2" aria-label="Screenshot 3" class=""></button></span></div>
+        <div class="reel-text">
+          <p class="reel-num">Chapter 2 / 7</p>
+          <h3>QueryPilot</h3>
+          <p class="reel-sub">Self-correcting Text-to-SQL agent</p>
+          <p class="reel-boss"><b>The problem</b> AI that writes wrong SQL</p>
+          <p class="reel-pitch">QueryPilot writes the query, runs it in a sandbox to check it, and fixes it on its own when it fails.</p>
+          <div class="reel-score"><b>62% → 70%</b><span>execution accuracy on the BIRD Mini-Dev benchmark (Gemini)</span></div>
+          <div class="reel-actions"><button type="button" class="view-photos-button cs-open" data-a="open">▶ CASE STUDY</button><a class="view-photos-button" href="https://github.com/AyaTlijani/querypilot" target="_blank" rel="noopener">GITHUB ↗</a></div>
         </div>
-
       </article>
-
-      <!-- QUERYPILOT -->
-
-      <article class="project-card blue-project has-thumb">
-
-        <button
-          type="button"
-          class="project-thumb"
-          data-gallery="querypilot"
-          aria-label="QueryPilot — open screenshots"
-        >
-          <span class="project-thumb-bar" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <img
-            src="assets/querypilot-1.png"
-            alt="QueryPilot screenshot"
-            loading="lazy"
-            decoding="async"
-          >
-          <span class="project-thumb-chip" aria-hidden="true">03 ↗</span>
-        </button>
-
-        <div class="project-content">
-
-          <div class="project-topline">
-
-            <span class="project-number">
-              03
-            </span>
-
-            <span
-              class="project-type"
-              data-i18n="projects.query.type"
-            >
-              LLM AGENTS / TEXT-TO-SQL
-            </span>
-
-          </div>
-
-          <h3>
-            QueryPilot
-          </h3>
-
-          <p
-            class="project-sub"
-            data-i18n="projects.query.sub"
-          >
-            Self-Correcting Text-to-SQL Agent.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.query.description1"
-          >
-            Built a LangGraph-based LLM agent that generates SQL from natural-language questions, executes queries, and automatically diagnoses and repairs failures.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.query.description2"
-          >
-            Evaluated on 200 BIRD Mini-Dev questions across 11 databases using Qwen2.5-Coder 7B and Gemini API; improved execution accuracy from 47% to 51% with Qwen and from 62.5% to 64% with Gemini.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.query.description3"
-          >
-            Implemented a read-only SQL sandbox, tested against 16 write and injection attacks, and exposed database tools to other AI assistants through an MCP server.
-          </p>
-
-          <div class="tools-label">
-
-            <span data-i18n="projects.techStack">
-              TECH STACK
-            </span>
-
-            <span>✦</span>
-
-          </div>
-
-          <div class="project-tools">
-            <span>Python</span>
-            <span>LangGraph</span>
-            <span>LLMs</span>
-            <span>SQL</span>
-            <span>MCP</span>
-          </div>
-
-          <div class="project-actions">
-
-            <button
-              class="view-photos-button"
-              type="button"
-              data-gallery="querypilot"
-            >
-              <span>✦</span>
-              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
-              <b>03 ↗</b>
-            </button>
-
-            <a
-              class="view-photos-button"
-              href="https://github.com/AyaTlijani/querypilot"
-              target="_blank"
-              rel="noopener"
-            >
-              <span>✦</span>
-              GITHUB
-              <b>↗</b>
-            </a>
-
-          </div>
-
+      <article class="chapter" data-id="dentia">
+        <div class="reel-media"><span class="reel-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <video src="assets/dentia-demo.mp4" muted="" loop="" playsinline="" preload="none" poster="assets/dentia-1.jpg" aria-label="DentIA"></video>
+        <button type="button" class="reel-toggle" data-a="toggle">Play</button></div>
+        <div class="reel-text">
+          <p class="reel-num">Chapter 3 / 7</p>
+          <h3>DentIA</h3>
+          <p class="reel-sub">Decision support for dental clinics (team project)</p>
+          <p class="reel-boss"><b>The problem</b> AI that answers without proof</p>
+          <p class="reel-pitch">Web platform for dental clinics: online booking for patients, an agenda for the secretary, patient files and a clinical assistant for the dentist.</p>
+          <div class="reel-score"><b>22 + 4,538</b><span>clinical guidelines and research abstracts</span></div>
+          <div class="reel-actions"><button type="button" class="view-photos-button cs-open" data-a="open">▶ CASE STUDY</button><a class="view-photos-button" href="https://github.com/Baal-B/dentiaMVP" target="_blank" rel="noopener">GITHUB ↗</a></div>
         </div>
-
       </article>
-
-      <!-- SMARTROUTE -->
-
-      <article class="project-card lavender-project has-thumb">
-
-        <button
-          type="button"
-          class="project-thumb"
-          data-gallery="smartroute"
-          aria-label="SmartRoute — open screenshots"
-        >
-          <span class="project-thumb-bar" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <img
-            src="assets/smartroute-1.png"
-            alt="SmartRoute screenshot"
-            loading="lazy"
-            decoding="async"
-          >
-          <span class="project-thumb-chip" aria-hidden="true">05 ↗</span>
-        </button>
-
-        <div class="project-content">
-
-          <div class="project-topline">
-
-            <span class="project-number">
-              04
-            </span>
-
-            <span
-              class="project-type"
-              data-i18n="projects.smart.type"
-            >
-              FULL-STACK / ROUTE OPTIMIZATION
-            </span>
-
-          </div>
-
-          <h3>
-            SmartRoute
-          </h3>
-
-          <p
-            class="project-sub"
-            data-i18n="projects.smart.sub"
-          >
-            Delivery Management &amp; Route Optimization.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.smart.description1"
-          >
-            Developed a full-stack delivery dispatch platform featuring VRPTW route optimization, automated driver assignment, Excel data validation, real-time delivery tracking, and cash reconciliation.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.smart.description2"
-          >
-            Built REST APIs, role-based authentication, interactive dashboards, and delivery analytics with automated end-to-end testing.
-          </p>
-
-          <div class="tools-label">
-
-            <span data-i18n="projects.techStack">
-              TECH STACK
-            </span>
-
-            <span>✦</span>
-
-          </div>
-
-          <div class="project-tools">
-            <span>React</span>
-            <span>Python</span>
-            <span>FastAPI</span>
-            <span>OR-Tools</span>
-            <span>SQLite</span>
-          </div>
-
-          <div class="project-actions">
-
-            <button
-              class="view-photos-button"
-              type="button"
-              data-gallery="smartroute"
-            >
-              <span>✦</span>
-              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
-              <b>05 ↗</b>
-            </button>
-
-            <a
-              class="view-photos-button"
-              href="https://github.com/AyaTlijani/SmartRoute"
-              target="_blank"
-              rel="noopener"
-            >
-              <span>✦</span>
-              GITHUB
-              <b>↗</b>
-            </a>
-
-          </div>
-
+      <article class="chapter flip" data-id="mimo">
+        <div class="reel-media"><span class="reel-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <video src="assets/mimo-demo.mp4" muted="" loop="" playsinline="" preload="none" poster="assets/mimo-1.jpg" aria-label="MIMO"></video>
+        <button type="button" class="reel-toggle" data-a="toggle">Play</button></div>
+        <div class="reel-text">
+          <p class="reel-num">Chapter 4 / 7</p>
+          <h3>MIMO</h3>
+          <p class="reel-sub">Voice-controlled desktop companion</p>
+          <p class="reel-boss"><b>The problem</b> AI that sends everything to the cloud</p>
+          <p class="reel-pitch">Everything runs locally: voice, model and tools stay on the computer. And it can never touch the user's files.</p>
+          <div class="reel-score"><b>0</b><span>access to the user's files</span></div>
+          <div class="reel-actions"><button type="button" class="view-photos-button cs-open" data-a="open">▶ CASE STUDY</button><a class="view-photos-button" href="https://github.com/AyaTlijani/MIMO" target="_blank" rel="noopener">GITHUB ↗</a></div>
         </div>
-
       </article>
-
-      <!-- ARTISANCONNECT -->
-
-      <article class="project-card artisan-project has-thumb">
-
-        <button
-          type="button"
-          class="project-thumb"
-          data-gallery="artisan"
-          aria-label="ArtisanConnect — open screenshots"
-        >
-          <span class="project-thumb-bar" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <img
-            src="assets/artisanconnect-1.png"
-            alt="ArtisanConnect screenshot"
-            loading="lazy"
-            decoding="async"
-          >
-          <span class="project-thumb-chip" aria-hidden="true">03 ↗</span>
-        </button>
-
-        <div class="project-content">
-
-          <div class="project-topline">
-
-            <span class="project-number">
-              05
-            </span>
-
-            <span
-              class="project-type"
-              data-i18n="projects.artisan.type"
-            >
-              FULL-STACK DEVELOPMENT / E-COMMERCE
-            </span>
-
-          </div>
-
-          <h3>
-            ArtisanConnect
-          </h3>
-
-          <p
-            class="project-sub"
-            data-i18n="projects.artisan.sub"
-          >
-            E-commerce Platform for Artisans.
-          </p>
-
-          <p
-            class="project-description"
-            data-i18n="projects.artisan.description"
-          >
-            Developed a desktop (JavaFX) and web (Symfony/PHP)
-            e-commerce application integrating a product catalog,
-            shopping cart, and user management.
-          </p>
-
-          <div class="tools-label">
-
-            <span data-i18n="projects.techStack">
-              TECH STACK
-            </span>
-
-            <span>✦</span>
-
-          </div>
-
-          <div class="project-tools">
-            <span>JavaFX</span>
-            <span>Symfony</span>
-            <span>PHP</span>
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>SQL</span>
-          </div>
-
-          <div class="project-actions">
-
-            <button
-              class="view-photos-button"
-              type="button"
-              data-gallery="artisan"
-            >
-              <span>✦</span>
-              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
-              <b>03 ↗</b>
-            </button>
-
-          </div>
-
+      <article class="chapter" data-id="fraud">
+        <div class="reel-media slides"><span class="reel-bar" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="reel-text">
+          <p class="reel-num">Chapter 5 / 7</p>
+          <h3>FraudExAI</h3>
+          <p class="reel-sub">Real-time credit card fraud detection</p>
+          <p class="reel-boss"><b>The problem</b> fraud hidden in the crowd</p>
+          <p class="reel-pitch">4 models (logistic regression, autoencoder, attention network, Transformer) combined in a weighted ensemble, on data with only 0.17% fraud.</p>
+          <div class="reel-score"><b>87%</b><span>of frauds caught (85 of 98)</span></div>
+          <div class="reel-actions"><button type="button" class="view-photos-button cs-open" data-a="open">▶ CASE STUDY</button><a class="view-photos-button" href="https://github.com/AyaTlijani/Fraudexai" target="_blank" rel="noopener">GITHUB ↗</a></div>
         </div>
-
       </article>
+      <article class="chapter flip" data-id="smartroute">
+        <div class="reel-media slides"><span class="reel-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/smartroute-1.png" alt="SmartRoute · Screenshot 1" loading="lazy" class="on"><img src="assets/smartroute-2.png" alt="SmartRoute · Screenshot 2" loading="lazy" class=""><img src="assets/smartroute-3.png" alt="SmartRoute · Screenshot 3" loading="lazy" class=""><img src="assets/smartroute-4.png" alt="SmartRoute · Screenshot 4" loading="lazy" class=""><img src="assets/smartroute-5.png" alt="SmartRoute · Screenshot 5" loading="lazy" class=""><span class="reel-dots"><button type="button" data-a="dot" data-k="0" aria-label="Screenshot 1" class="on"></button><button type="button" data-a="dot" data-k="1" aria-label="Screenshot 2" class=""></button><button type="button" data-a="dot" data-k="2" aria-label="Screenshot 3" class=""></button><button type="button" data-a="dot" data-k="3" aria-label="Screenshot 4" class=""></button><button type="button" data-a="dot" data-k="4" aria-label="Screenshot 5" class=""></button></span></div>
+        <div class="reel-text">
+          <p class="reel-num">Chapter 6 / 7</p>
+          <h3>SmartRoute</h3>
+          <p class="reel-sub">Delivery management platform</p>
+          <p class="reel-boss"><b>The problem</b> routes planned by hand</p>
+          <p class="reel-pitch">A complete app, with an admin space and a driver space.</p>
+          <div class="reel-score"><b>VRPTW</b><span>time windows + vehicle capacity</span></div>
+          <div class="reel-actions"><button type="button" class="view-photos-button cs-open" data-a="open">▶ CASE STUDY</button><a class="view-photos-button" href="https://github.com/AyaTlijani/SmartRoute" target="_blank" rel="noopener">GITHUB ↗</a></div>
+        </div>
+      </article>
+      <article class="chapter" data-id="artisan">
+        <div class="reel-media slides"><span class="reel-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/artisanconnect-1.png" alt="ArtisanConnect · Screenshot 1" loading="lazy" class="on"><img src="assets/artisanconnect-2.png" alt="ArtisanConnect · Screenshot 2" loading="lazy" class=""><img src="assets/artisanconnect-3.png" alt="ArtisanConnect · Screenshot 3" loading="lazy" class=""><span class="reel-dots"><button type="button" data-a="dot" data-k="0" aria-label="Screenshot 1" class="on"></button><button type="button" data-a="dot" data-k="1" aria-label="Screenshot 2" class=""></button><button type="button" data-a="dot" data-k="2" aria-label="Screenshot 3" class=""></button></span></div>
+        <div class="reel-text">
+          <p class="reel-num">Chapter 7 / 7</p>
+          <h3>ArtisanConnect</h3>
+          <p class="reel-sub">E-commerce platform for artisans</p>
+          <p class="reel-boss"><b>The problem</b> selling crafts without a shop</p>
+          <p class="reel-pitch">Two versions: a desktop app (JavaFX) and a web app (Symfony/PHP).</p>
+          <div class="reel-score"><b>2</b><span>apps: desktop (JavaFX) and web (Symfony)</span></div>
+          <div class="reel-actions"><button type="button" class="view-photos-button cs-open" data-a="open">▶ CASE STUDY</button></div>
+        </div>
+      </article></div>
+
 
       <a
         class="github-note"
@@ -2022,8 +1549,8 @@
   <script src="js/game.js?v=202612062230"></script>
   <script src="js/enhancements.js?v=202612062230"></script>
   <script src="js/language.js?v=202612062230"></script>
-  <script src="js/casestudy.js?v=202612062300"></script>
-  <script src="js/showreel.js?v=202612062300"></script>
+  <script src="js/casestudy.js?v=202612062320"></script>
+  <script src="js/showreel.js?v=202612062320"></script>
 
 </body>
 </html>

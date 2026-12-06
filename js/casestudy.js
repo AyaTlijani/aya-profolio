@@ -327,7 +327,7 @@
   }
 
   function buildCards() {
-    if (!section) return;
+    if (!section || !section.querySelector(".project-card:not(.cs-new)")) return;
     const existing = section.querySelectorAll(".project-card:not(.cs-new)");
     const last = existing[existing.length - 1];
     let n = existing.length;
