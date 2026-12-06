@@ -26,7 +26,6 @@
     { id: "scilit", git: "https://github.com/AyaTlijani/SciLit", img: ["scilit-1.png", "scilit-2.png", "scilit-3.png", "scilit-4.png"] },
     { id: "mimo", git: "https://github.com/AyaTlijani/MIMO", img: ["mimo-1.jpg", "mimo-2.jpg", "mimo-3.jpg", "mimo-4.jpg", "mimo-5.jpg"], video: "mimo-demo.mp4" },
     { id: "querypilot", git: "https://github.com/AyaTlijani/querypilot", img: ["querypilot-1.png", "querypilot-2.png", "querypilot-3.png"] },
-    { id: "surgisight", git: "https://github.com/AyaTlijani/surgisight", img: ["surgisight-logo.png"] },
     { id: "smartroute", git: "https://github.com/AyaTlijani/SmartRoute", img: ["smartroute-1.png", "smartroute-2.png", "smartroute-3.png", "smartroute-4.png", "smartroute-5.png"] },
     { id: "artisan", git: "", img: ["artisanconnect-1.png", "artisanconnect-2.png", "artisanconnect-3.png"] },
     { id: "dentia", git: "https://github.com/Baal-B/dentiaMVP", img: [], card: true, tools: ["React", "FastAPI", "Supabase", "RAG", "Ollama", "n8n"] },
