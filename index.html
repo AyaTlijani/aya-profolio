@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/aex.css?v=202612070100">
+<link rel="stylesheet" href="css/aex.css?v=202612070200">
 </head>
 <body>
 
@@ -36,34 +36,41 @@
   </div>
 </header>
 
-<section class="about" id="about">
-  <div class="wrap aboutg">
-    <figure class="pcard" style="margin:0">
-      <div class="bar"><span>photo.jpg</span><i>♡</i></div>
-      <img src="assets/profile-photo.jpg" alt="Portrait of Aya Tlijani">
-      <div class="loc"><span data-i18n="about.location">MONASTIR / TUNISIA</span><span>✦</span></div>
+<section class="intro" id="about">
+  <div class="introstage">
+    <div class="ingame" role="img" aria-label="The explorer and her white bunny, seen from behind, looking at the floating city"><span class="tag" data-i18n="aex.ingame">In the world</span></div>
+    <figure class="arch">
+      <div class="archframe"><img src="assets/profile-photo.jpg" alt="Portrait of Aya Tlijani" width="1200" height="1600"></div>
+      <span class="tag irl" data-i18n="aex.irl">In real life</span>
+      <svg class="thread" viewBox="0 0 200 120" aria-hidden="true"><path d="M2 110 C 60 110, 90 20, 198 12"/></svg>
     </figure>
-    <div>
-      <p class="label"><span data-i18n="sections.about">ABOUT</span></p>
+    <div class="who">
+      <p class="label" data-i18n="aex.player">Player 1 · The explorer</p>
       <p class="hello" data-i18n="about.hello">Hi! I'm Aya ✦</p>
       <h2 data-i18n="about.title">A little bit about me.</h2>
       <p data-i18n="about.paragraph1">Aya is an engineering student in Computer Science, specializing in Data Science and Artificial Intelligence, with experience in data analysis, machine learning, research and software development.</p>
       <p data-i18n="about.paragraph2">Her work moves between research, applied AI and practical engineering — from graph-based optimization to educational data and deep learning projects.</p>
-      <div class="fields"><div><strong>DS</strong><span data-i18n="about.ds">Data Science</span></div><div><strong>AI</strong><span data-i18n="about.ai">Artificial Intelligence</span></div><div><strong>ML</strong><span data-i18n="about.ml">Machine Learning</span></div><div><strong>DEV</strong><span data-i18n="about.dev">Software Development</span></div></div>
     </div>
+  </div>
+  <div class="wrap">
+    <dl class="sheet">
+      <div><dt data-i18n="aex.homebase">Home base</dt><dd data-i18n="terminal.city">Monastir, Tunisia</dd></div>
+      <div><dt data-i18n="aex.guild">Training</dt><dd data-i18n="aex.guildv">ESPRIM · Engineering degree, Data Science &amp; AI</dd></div>
+      <div><dt data-i18n="aex.fieldsk">Fields</dt><dd data-i18n="aex.fieldsv">Data Science · AI · Machine Learning · Software Development</dd></div>
+      <div class="hot"><dt data-i18n="aex.quest">Current quest</dt><dd data-i18n="aex.pfe">End-of-studies internship (PFE) from February 2027</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="exp" id="experience" data-where="Chapter I · Expeditions">
   <div class="wrap">
-    <div class="exphead">
+    <div class="exphead chap" data-num="I">
       <div><p class="label" data-i18n="aex.ch1">Chapter I · Expeditions</p><h2 data-i18n="experience.title">Where I've been building.</h2></div>
-      <ul class="legs">
-        <li><a href="#x-uel"><b>01</b>University of East London</a></li>
-        <li><a href="#x-amsys"><b>02</b>AMSYS Consulting</a></li>
-        <li><a href="#x-esprim"><b>03</b>ESPRIM · I5-Assist</a></li>
-        <li><a href="#x-gct"><b>04</b>GCT Gafsa</a></li>
-      </ul>
+      <ol class="pillars">
+        <li><a href="#x-uel"><span data-i18n="aex.pR">Research</span><b>University of East London</b><time data-i18n="date.ueljul">JUL 2026 — NOV 2026</time></a></li>
+        <li><a href="#x-amsys"><span data-i18n="aex.pE">AI engineering</span><b>AMSYS Consulting</b><time data-i18n="date.amsys">AUG 2026 — DEC 2026</time></a></li>
+        <li><a href="#x-esprim"><span data-i18n="aex.pD">Data science</span><b>ESPRIM · I5-Assist</b><time data-i18n="date.esprim">JUL 2026 — AUG 2026</time></a></li>
+      </ol>
     </div>
     <div class="trail" id="trail"><i class="lit" id="lit"></i>
 
@@ -83,7 +90,7 @@
               <p class="tags"><strong data-i18n="aex.builtWith">Built with</strong><span>Python</span><span>PyTorch</span><span>GNNs</span><span>Deep Reinforcement Learning</span></p>
             </div>
             <div>
-              <div class="gnn" aria-hidden="true"><svg viewBox="0 0 300 300"><g id="gnn"></g></svg></div>
+              <div class="gnn" aria-hidden="true"><svg viewBox="0 0 300 300"><g id="gnn"></g></svg></div><p class="gnote" data-i18n="aex.gnnNote">Illustration: information passing between connected nodes, the idea behind a GNN.</p>
             </div>
           </div>
         </div>
@@ -98,6 +105,7 @@
             <li data-i18n="experience.amsys.bullet1">Built a computer vision pipeline for automatic image and video analysis, from data preprocessing to inference.</li>
             <li data-i18n="experience.amsys.bullet2">Trained, tested and evaluated deep learning models for image classification.</li>
           </ol>
+          <div class="pipe" aria-hidden="true"><span data-i18n="aex.pipe1">Images &amp; videos</span><i></i><span data-i18n="aex.pipe2">Preprocessing</span><i></i><span data-i18n="aex.pipe3">Deep learning model</span><i></i><span class="end" data-i18n="aex.pipe4">Inference</span></div>
           <p class="tags"><strong data-i18n="aex.builtWith">Built with</strong><span>AI Research &amp; Development</span><span>Computer Vision</span><span>Deep Learning</span><span>Generative AI</span></p>
         </div>
       </article>
@@ -113,7 +121,7 @@
             <li data-i18n="experience.esprim.bullet2">Built an interactive dashboard for competency assessment, evidence-based scoring, student profiling, and learning progression analysis.</li>
           </ol>
           <p class="tags"><strong data-i18n="aex.builtWith">Built with</strong><span>Python</span><span>NLP</span><span>Machine Learning</span><span>scikit-learn</span><span>Streamlit</span></p>
-          <div class="estrip"><figure class="shot" data-zoom="assets/world/esprim-1.webp"><img src="assets/world/esprim-1.webp" alt="Learning Analytics dashboard screenshot 1" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/esprim-2.webp"><img src="assets/world/esprim-2.webp" alt="Learning Analytics dashboard screenshot 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/esprim-3.webp"><img src="assets/world/esprim-3.webp" alt="Learning Analytics dashboard screenshot 3" loading="lazy"></figure></div>
+          <div class="fan"><figure class="shot" data-zoom="assets/world/esprim-1.webp"><img src="assets/world/esprim-1.webp" alt="Learning Analytics dashboard screenshot 1" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/esprim-2.webp"><img src="assets/world/esprim-2.webp" alt="Learning Analytics dashboard screenshot 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/esprim-3.webp"><img src="assets/world/esprim-3.webp" alt="Learning Analytics dashboard screenshot 3" loading="lazy"></figure></div>
         </div>
       </article>
 
@@ -132,7 +140,7 @@
 
 <section class="map" id="map">
   <div class="wrap">
-    <div class="maphead"><div><p class="label" data-i18n="aex.ch2">Chapter II · The world map</p><h2 data-i18n="aex.mapTitle">Seven territories</h2></div><p data-i18n="aex.mapText">Each island is one project. Visit them in order, or fly straight to the one you want.</p></div>
+    <div class="maphead chap" data-num="II"><div><p class="label" data-i18n="aex.ch2">Chapter II · The world map</p><h2 data-i18n="aex.mapTitle">Seven territories</h2></div><p data-i18n="aex.mapText">Each island is one project. Visit them in order, or fly straight to the one you want.</p></div>
     <div class="isles" id="isles"><a class="isle" href="#t-scilit"><div class="orb" style="background-image:url(assets/world/t-scilit.webp)"></div><b>SciLit</b><small>01 · The Archive of Knowledge</small></a><a class="isle" href="#t-querypilot"><div class="orb" style="background-image:url(assets/world/t-querypilot.webp)"></div><b>QueryPilot</b><small>02 · The Intelligence Core</small></a><a class="isle" href="#t-dentia"><div class="orb" style="background-image:url(assets/world/t-dentia.webp)"></div><b>DentIA</b><small>03 · The Care Station</small></a><a class="isle" href="#t-mimo"><div class="orb" style="background-image:url(assets/world/t-mimo.webp)"></div><b>MIMO</b><small>04 · The Companion Lab</small></a><a class="isle" href="#t-fraud"><div class="orb" style="background-image:url(assets/world/t-fraud.webp)"></div><b>FraudExAI</b><small>05 · The Detection Observatory</small></a><a class="isle" href="#t-smartroute"><div class="orb" style="background-image:url(assets/world/t-smartroute.webp)"></div><b>SmartRoute</b><small>06 · The Navigation Hub</small></a><a class="isle" href="#t-artisan"><div class="orb" style="background-image:url(assets/world/t-artisan.webp)"></div><b>ArtisanConnect</b><small>07 · The Creative Marketplace</small></a></div>
   </div>
 </section>
@@ -155,33 +163,29 @@
 
 <section class="kit" id="skills">
   <div class="wrap">
-    <div class="sech"><div><p class="label" data-i18n="aex.ch3">Chapter III · The explorer's kit</p><h2 data-i18n="skills.title">My little toolbox.</h2></div></div>
+    <div class="sech chap" data-num="III"><div><p class="label" data-i18n="aex.ch3">Chapter III · The explorer's kit</p><h2 data-i18n="skills.title">My little toolbox.</h2></div><p class="hint" data-i18n="aex.hover">Skills with a dot were used in a territory: hover to see where.</p></div>
     <div class="kitg"><div><h3><b>01</b><span data-i18n="skills.languages">Languages</span></h3><div class="chips"><span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span><span>PHP</span><span>C</span><span>C#</span></div></div><div><h3><b>02</b><span data-i18n="skills.ml">Machine Learning &amp; AI</span></h3><div class="chips"><span>Deep Learning</span><span>Deep Reinforcement Learning</span><span>Graph Neural Networks</span><span>NLP</span><span>Computer Vision</span><span>Generative AI</span><span>PyTorch</span><span>PyTorch Geometric</span><span>TensorFlow</span><span>scikit-learn</span></div></div><div><h3><b>03</b><span data-i18n="skills.llm">LLMs &amp; Agents</span></h3><div class="chips"><span>LangGraph</span><span>MCP</span><span>Ollama</span><span>Text-to-SQL</span><span>LLM Evaluation</span></div></div><div><h3><b>04</b><span data-i18n="skills.optim">Optimization</span></h3><div class="chips"><span>OR-Tools</span><span>Vehicle Routing (VRPTW)</span><span>Project Scheduling (RCPSP)</span></div></div><div><h3><b>05</b><span data-i18n="skills.webdev">Web &amp; Backend</span></h3><div class="chips"><span>FastAPI</span><span>REST APIs</span><span>React</span><span>Angular</span><span>Symfony</span><span>JavaFX</span><span>HTML / CSS</span></div></div><div><h3><b>06</b><span data-i18n="skills.data">Data &amp; Tools</span></h3><div class="chips"><span>Pandas</span><span>NumPy</span><span>SQLite</span><span>Streamlit</span><span>Power BI</span><span>Databricks</span><span>Jupyter</span><span>Git</span><span>Docker</span><span>pytest</span></div></div></div>
   </div>
 </section>
 
 <section class="train" id="education">
   <div class="wrap">
-    <div class="sech"><div><p class="label" data-i18n="aex.ch4">Chapter IV · Training grounds</p><h2 data-i18n="education.title">Learning log.</h2></div></div>
-    <div class="log">
-      <div>
-        <div class="row"><time>2024 — <span data-i18n="education.present">PRESENT</span></time><div><h3>ESPRIM <small style="font:500 15px Inter,sans-serif;color:var(--soft)">/ Monastir</small></h3><p data-i18n="education.esprim">Engineering Degree in Computer Science — Data Science &amp; Artificial Intelligence.</p></div></div>
-        <div class="row"><time>2021 — 2024</time><div><h3>IPEIM</h3><p data-i18n="education.ipeim">Preparatory Institute for Engineering Studies of Monastir.</p></div></div>
-      </div>
-      <div>
-        <div class="row"><span class="k" data-i18n="education.certification">CERTIFICATION</span><div><h3>NVIDIA Deep Learning Institute</h3><p data-i18n="education.deepLearning">Deep Learning Fundamentals.</p></div></div>
-        <div class="row"><span class="k" data-i18n="education.languages">LANGUAGES</span><div class="langl"><span><span data-i18n="education.arabic">Arabic</span> <em>— <span data-i18n="education.native">Native</span></em></span><span><span data-i18n="education.english">English</span> <em>— C1</em></span><span><span data-i18n="education.french">French</span> <em>— B2</em></span><span><span data-i18n="education.spanish">Spanish</span> <em>— <span data-i18n="education.basic">Basic</span></em></span></div></div>
-      </div>
-    </div>
+    <div class="sech chap" data-num="IV"><div><p class="label" data-i18n="aex.ch4">Chapter IV · Training grounds</p><h2 data-i18n="education.title">Learning log.</h2></div></div>
+    <ol class="road">
+      <li><time>2021 — 2024</time><h3>IPEIM</h3><p data-i18n="education.ipeim">Preparatory Institute for Engineering Studies of Monastir.</p></li>
+      <li class="now"><time>2024 — <span data-i18n="education.present">PRESENT</span></time><h3>ESPRIM <small>/ Monastir</small></h3><p data-i18n="education.esprim">Engineering Degree in Computer Science — Data Science &amp; Artificial Intelligence.</p></li>
+      <li><time data-i18n="education.certification">CERTIFICATION</time><h3>NVIDIA Deep Learning Institute</h3><p data-i18n="education.deepLearning">Deep Learning Fundamentals.</p></li>
+    </ol>
+    <div class="tongues"><span class="k" data-i18n="education.languages">LANGUAGES</span><span><b data-i18n="education.arabic">Arabic</b> <em data-i18n="education.native">Native</em></span><span><b data-i18n="education.english">English</b> <em>C1</em></span><span><b data-i18n="education.french">French</b> <em>B2</em></span><span><b data-i18n="education.spanish">Spanish</b> <em data-i18n="education.basic">Basic</em></span></div>
   </div>
 </section>
 
 <section class="next" id="contact">
   <div class="wrap">
+    <p class="label" data-i18n="aex.next">Final destination · What's next?</p>
+    <h2 data-i18n="contact.title">Let's talk.</h2>
     <div class="nextg">
       <div>
-        <p class="label" data-i18n="aex.next">Final destination · What's next?</p>
-        <h2 data-i18n="contact.title">Let's talk.</h2>
         <p class="lead" data-i18n="contact.description">Open to conversations around data science, AI, software development and research opportunities.</p>
         <dl class="facts">
           <div><dt data-i18n="aex.lookingFor">Looking for</dt><dd data-i18n="aex.pfe">End-of-studies internship (PFE) from February 2027</dd></div>
@@ -189,22 +193,26 @@
           <div><dt data-i18n="aex.speaks">Languages</dt><dd data-i18n="aex.speaksList">Arabic (native) · English (C1) · French (B2) · Spanish (basic)</dd></div>
         </dl>
       </div>
-      <div>
-        <div class="reach">
-          <a class="main" href="mailto:AYA.TLIJANI@esprim.tn"><span data-i18n="contact.email">EMAIL</span><b>AYA.TLIJANI@esprim.tn</b></a>
-          <a href="tel:+21627392119"><span data-i18n="contact.phone">PHONE</span><b>+216 27 392 119</b></a>
-          <a href="https://www.linkedin.com/in/aya-tlijani-19489a317/" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.linkedin">LINKEDIN</span><b>in/aya-tlijani ↗</b></a>
-          <a href="https://github.com/AyaTlijani" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.github">GITHUB</span><b>AyaTlijani ↗</b></a>
+      <div class="reach">
+        <p class="k" data-i18n="aex.write">Write to me</p>
+        <a class="mail" href="mailto:AYA.TLIJANI@esprim.tn">AYA.TLIJANI@esprim.tn <span>↗</span></a>
+        <p class="k" data-i18n="aex.find">Find me</p>
+        <ul class="elsewhere">
+          <li><a href="https://www.linkedin.com/in/aya-tlijani-19489a317/" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.linkedin">LINKEDIN</span><b>in/aya-tlijani</b></a></li>
+          <li><a href="https://github.com/AyaTlijani" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.github">GITHUB</span><b>AyaTlijani</b></a></li>
+          <li><a href="tel:+21627392119"><span data-i18n="contact.phone">PHONE</span><b>+216 27 392 119</b></a></li>
+        </ul>
+        <p class="k" data-i18n="aex.cvs">Download a CV</p>
+        <div class="cvrow">
+          <a href="assets/Aya_Tlijani_CV_EN.pdf" download data-i18n="contact.englishCV">English CV ↓</a>
+          <a href="assets/Aya_Tlijani_CV_FR.pdf" download data-i18n="contact.frenchCV">French CV · 2 columns ↓</a>
+          <a href="assets/Aya_Tlijani_CV_FR_1col.pdf" download data-i18n="contact.frenchCV1">French CV · 1 column ↓</a>
         </div>
-        <div class="cvs"><p data-i18n="aex.cvs">Download a CV</p><div class="ctas">
-          <a class="btn" href="assets/Aya_Tlijani_CV_EN.pdf" download data-i18n="contact.englishCV">English CV ↓</a>
-          <a class="btn" href="assets/Aya_Tlijani_CV_FR.pdf" download data-i18n="contact.frenchCV">French CV · 2 columns ↓</a>
-          <a class="btn" href="assets/Aya_Tlijani_CV_FR_1col.pdf" download data-i18n="contact.frenchCV1">French CV · 1 column ↓</a>
-        </div></div>
       </div>
     </div>
-    <p class="idea" data-i18n="aex.idea">Every great idea starts somewhere.</p>
   </div>
+  <p class="idea" data-i18n="aex.idea">Every great idea starts somewhere.</p>
+  <div class="finale" role="img" aria-label="The explorer and her bunny watching The Observatory, its door lit"></div>
 </section>
 
 <section class="arcade" id="arcade">
@@ -259,9 +267,9 @@
   <button type="button" class="mascot-body" id="mascot-body" aria-label="Say hi to mini Aya"><img src="assets/aya-pixel.png" alt="Pixel art of Aya" width="66" height="92"></button>
 </div>
 
-<script src="js/language.js?v=202612070100"></script>
-<script src="js/casestudy.js?v=202612070100"></script>
-<script src="js/game.js?v=202612070100"></script>
-<script src="js/aex.js?v=202612070100"></script>
+<script src="js/language.js?v=202612070200"></script>
+<script src="js/casestudy.js?v=202612070200"></script>
+<script src="js/game.js?v=202612070200"></script>
+<script src="js/aex.js?v=202612070200"></script>
 </body>
 </html>

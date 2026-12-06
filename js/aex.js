@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const f = X.r.querySelector(".fill"), first = X.stops[0];
     if (innerWidth > 820) { const x0 = first.offsetLeft + first.offsetWidth / 2, x = st.offsetLeft + st.offsetWidth / 2; X.tok.style.left = x + "px"; f.style.left = x0 + "px"; f.style.width = (x - x0) + "px"; f.style.height = ""; }
     else { X.r.style.setProperty("--ty", (st.offsetTop + 8) + "px"); f.style.height = st.offsetTop + "px"; }
-    X.card.innerHTML = `<div class="n">${pad(i)}<small>${u().step} ${i + 1} / ${n}</small></div><div><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p>${s[2] && X.t.check ? `<p class="chk">${X.t.check}</p><p class="note">${u().note}</p>` : ""}<div class="ctl"><button type="button" data-a="prev">${u().prev}</button><button type="button" data-a="toggle">${X.timer ? u().pause : u().play}</button><button type="button" data-a="next">${u().next}</button></div></div>`;
+    X.card.innerHTML = `<div class="n">${pad(i)}<small>${u().step} ${i + 1} / ${n}</small></div><div><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p>${s[2] && X.t.check ? `<p class="chk">${X.t.check}</p><p class="note">${u().note}</p>` : ""}<div class="ctl"><button type="button" data-a="prev">${u().prev}</button><button type="button" data-a="toggle">${X.timer ? u().pause : u().play}</button><button type="button" data-a="next">${u().next}</button></div></div><ol class="trace" aria-hidden="true">${X.t.steps.map((x, j) => j <= i ? `<li class="${j < i ? "ok" : "cur"}">${esc(x[0])}</li>` : "").join("")}</ol>`;
     X.card.classList.remove("swap"); void X.card.offsetWidth; X.card.classList.add("swap");
     if (user) stop(X);
   }
@@ -103,6 +103,16 @@ document.addEventListener("DOMContentLoaded", () => {
     g += [[0, 1, 3, 5, "a"], [0, 2, 4, 5, "b"], [6, 3, 4, 7, "c"]].map((p) => `<polyline class="p ${p[4]}" fill="none" points="${p.slice(0, 4).map((i) => N[i].join(",")).join(" ")}"/>`).join("");
     g += N.map((n, i) => `<circle class="n${i === 0 || i === 5 ? " h" : ""}" cx="${n[0]}" cy="${n[1]}" r="10" style="animation-delay:${-i * 0.4}s"/>`).join("");
     gnn.innerHTML = g;
+    const nodes = [...gnn.querySelectorAll(".n")], lines = [...gnn.querySelectorAll(".e")];
+    const nb = (k) => E.map((e, j) => e[0] === k ? [e[1], j] : e[1] === k ? [e[0], j] : null).filter(Boolean);
+    let src = 0;
+    function wave() {
+      nodes.forEach((n) => n.classList.remove("hot")); lines.forEach((l) => l.classList.remove("lit"));
+      nodes[src].classList.add("hot");
+      setTimeout(() => nb(src).forEach(([k, j]) => { lines[j].classList.add("lit"); setTimeout(() => nodes[k].classList.add("hot"), 350); }), 450);
+      const n = nb(src); src = n[Math.floor(Math.random() * n.length)][0];
+    }
+    if (!still) { wave(); setInterval(() => { if (document.visibilityState === "visible") wave(); }, 2200); }
   }
 
   /* ---------- typed tagline ---------- */
@@ -141,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (y < innerHeight * 1.4) wl.style.transform = `translateY(${y * 0.12}px)`;
       arts.forEach((a) => { const r = a.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { const k = (innerHeight - r.top) / (innerHeight + r.height); a.style.backgroundPositionY = `${30 + k * 30}%`; } });
     }
+    const ar = $(".arch"); if (ar && !still) { const r = ar.getBoundingClientRect(); ar.style.setProperty("--ay", ((r.top + r.height / 2 - innerHeight / 2) * -0.06).toFixed(1) + "px"); }
     if (trail) { const r = trail.getBoundingClientRect(); const k = Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height)); lit.style.height = k * (r.height - 20) + "px"; }
     const past = (s, f = 0.4) => { const el = $(s); return el && el.getBoundingClientRect().top < innerHeight * f; };
     let cur = u().obs, tab = "#home";
@@ -157,8 +168,23 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
-  render(); type(); onScroll();
-  document.addEventListener("site:language", () => { render(); type(); onScroll(); });
+  function skillLinks() {
+    if (!CS) return;
+    const T = CS.T[lang()];
+    document.querySelectorAll("#skills .chips span").forEach((el) => {
+      const name = (el.dataset.k = el.dataset.k || el.textContent.trim());
+      el.textContent = name; el.classList.remove("used"); el.removeAttribute("tabindex");
+      if (name.length < 3) return;
+      const rx = new RegExp("(^|[^A-Za-z])" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s*") + "([^A-Za-z]|$)", "i");
+      const hits = ORDER.filter((id) => { const t = T[id]; return t && rx.test([t.sub, ...(t.mission || []), ...(t.tools || []).map((x) => x.join(" ")), ...(t.steps || []).map((x) => x[1])].join(" ")); });
+      if (!hits.length) return;
+      el.classList.add("used"); el.tabIndex = 0; el.dataset.go = hits[0];
+      el.insertAdjacentHTML("beforeend", `<span class="tip">${tr("aex.usedIn")}: ${hits.map((id) => esc(T[id].name)).join(" · ")}</span>`);
+    });
+  }
+  document.addEventListener("click", (e) => { const k = e.target.closest("#skills .used"); if (k) document.getElementById("t-" + k.dataset.go).scrollIntoView({ behavior: "smooth" }); });
+  render(); type(); skillLinks(); onScroll();
+  document.addEventListener("site:language", () => { render(); type(); skillLinks(); onScroll(); });
 });
 
 
