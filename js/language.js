@@ -10,6 +10,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* NAV */
 
+      /* AYA.EXE world */
+      "aex.where": "Currently exploring",
+      "aex.tagline": "Building intelligent systems. Exploring how machines learn.",
+      "aex.start": "Start your adventure →",
+      "aex.ch1": "Chapter I · Expeditions",
+      "aex.ch2": "Chapter II · The world map",
+      "aex.mapTitle": "Seven territories",
+      "aex.mapText": "Each island is one project. Visit them in order, or fly straight to the one you want.",
+      "aex.ch3": "Chapter III · The explorer's kit",
+      "aex.ch4": "Chapter IV · Training grounds",
+      "aex.next": "Final destination · What's next?",
+      "aex.builtWith": "Built with",
+      "aex.started": "Where it started",
+      "aex.gct.role": "Introductory Internship",
+      "aex.gct.desc": "IT support, exploration of network infrastructure, and participation in the development of an e-commerce platform with PrestaShop.",
+      "aex.gct.date": "JUL 2025 — AUG 2025",
+      "aex.lookingFor": "Looking for",
+      "aex.pfe": "End-of-studies internship (PFE) from February 2027",
+      "aex.basedIn": "Based in",
+      "aex.speaks": "Languages",
+      "aex.speaksList": "Arabic (native) · English (C1) · French (B2) · Spanish (basic)",
+      "aex.cvs": "Download a CV",
+      "aex.idea": "Every great idea starts somewhere.",
+      "aex.back": "Back to The Observatory ↑",
       "nav.home": "home",
       "nav.about": "about",
       "nav.experience": "experience",
@@ -509,6 +533,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* NAV */
 
+      /* AYA.EXE world */
+      "aex.where": "En exploration",
+      "aex.tagline": "Construire des systèmes intelligents. Explorer comment les machines apprennent.",
+      "aex.start": "Commencer l'aventure →",
+      "aex.ch1": "Chapitre I · Expéditions",
+      "aex.ch2": "Chapitre II · La carte du monde",
+      "aex.mapTitle": "Sept territoires",
+      "aex.mapText": "Chaque île est un projet. Visitez-les dans l'ordre, ou volez directement vers celle qui vous intéresse.",
+      "aex.ch3": "Chapitre III · L'équipement",
+      "aex.ch4": "Chapitre IV · Le terrain d'entraînement",
+      "aex.next": "Destination finale · Et maintenant ?",
+      "aex.builtWith": "Construit avec",
+      "aex.started": "Là où tout a commencé",
+      "aex.gct.role": "Stage d’initiation",
+      "aex.gct.desc": "Support informatique, découverte des infrastructures réseau de l’entreprise et participation au développement d’une plateforme e-commerce avec PrestaShop.",
+      "aex.gct.date": "JUIL. 2025 — AOÛT 2025",
+      "aex.lookingFor": "Je recherche",
+      "aex.pfe": "Un stage de fin d’études (PFE) à partir de février 2027",
+      "aex.basedIn": "Basée à",
+      "aex.speaks": "Langues",
+      "aex.speaksList": "Arabe (maternelle) · Anglais (C1) · Français (B2) · Espagnol (notions)",
+      "aex.cvs": "Télécharger un CV",
+      "aex.idea": "Toute grande idée commence quelque part.",
+      "aex.back": "Retour à l’Observatoire ↑",
       "nav.home":
         "accueil",
 
