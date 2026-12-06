@@ -74,22 +74,22 @@ document.addEventListener("DOMContentLoaded", () => {
       /* SECTIONS */
 
       "sections.about":
-        "THE PLAYER",
+        "ABOUT",
 
       "sections.experience":
-        "QUESTS COMPLETED",
+        "EXPERIENCE",
 
       "sections.projects":
-        "LEVELS · WHAT I BUILT",
+        "PROJECTS",
 
       "sections.skills":
-        "INVENTORY",
+        "SKILLS",
 
       "sections.education":
-        "TRAINING GROUNDS",
+        "EDUCATION",
 
       "sections.contact":
-        "SAVE POINT",
+        "CONTACT",
 
       /* ABOUT */
 
@@ -589,22 +589,22 @@ document.addEventListener("DOMContentLoaded", () => {
       /* SECTIONS */
 
       "sections.about":
-        "LA JOUEUSE",
+        "À PROPOS",
 
       "sections.experience":
-        "QUÊTES ACCOMPLIES",
+        "EXPÉRIENCE",
 
       "sections.projects":
-        "NIVEAUX · CE QUE J’AI CONSTRUIT",
+        "PROJETS",
 
       "sections.skills":
-        "INVENTAIRE",
+        "COMPÉTENCES",
 
       "sections.education":
-        "TERRAINS D’ENTRAÎNEMENT",
+        "FORMATION",
 
       "sections.contact":
-        "POINT DE SAUVEGARDE",
+        "CONTACT",
 
       /* ABOUT */
 
