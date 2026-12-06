@@ -1,0 +1,275 @@
+/* =========================================================
+   PIXEL THEME + CASE STUDIES
+   One coherent retro look: pixel titles, window cards, lime LCD screens
+========================================================= */
+
+:root {
+  --display: "Pixelify Sans", "Space Grotesk", sans-serif;
+  --bg: #f1ecfc;
+  --lime: #c8f06c;
+  --lcd: #d4ebb2;
+  --lcd-edge: #b7d78f;
+  --lcd-ink: #25411a;
+  --win-shadow: 5px 5px 0 var(--ink);
+}
+
+h1, h2, h3,
+.project-card h3,
+.experience-card h3 {
+  font-family: var(--display);
+  letter-spacing: 0;
+}
+
+/* window-like cards */
+.project-card,
+.experience-card {
+  border: 2px solid var(--ink) !important;
+  box-shadow: var(--win-shadow) !important;
+  border-radius: 6px !important;
+}
+
+.project-thumb {
+  border: 2px solid var(--ink);
+}
+
+/* little mascot: smaller bubble so it never hides the content */
+.mascot-bubble {
+  max-width: 180px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+@media (max-width: 700px) {
+  .mascot-bubble { display: none; }
+}
+
+/* ---------- case study button ---------- */
+.cs-open {
+  background: var(--lime) !important;
+  border-color: var(--ink) !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- case study window ---------- */
+.cs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(23, 21, 42, 0.45);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 16px;
+  overflow-y: auto;
+}
+
+.cs-overlay.open { display: flex; }
+
+.cs-win {
+  width: min(1000px, 100%);
+  background: #fffdf8;
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: var(--body);
+  animation: cs-pop 0.18s steps(3);
+}
+
+@keyframes cs-pop {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cs-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--purple);
+  border-bottom: 3px solid var(--ink);
+  padding: 8px 10px 8px 14px;
+  font: 600 16px var(--display);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.cs-bar span { flex: 1; }
+
+.cs-close {
+  font: 700 18px var(--display);
+  width: 40px;
+  height: 36px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.cs-close:hover { background: var(--pink); }
+
+.cs-body { padding: clamp(18px, 3vw, 32px); }
+
+.cs-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 22px;
+}
+
+.cs-head h3 { font-size: clamp(30px, 4vw, 42px); margin: 0; line-height: 1.05; }
+.cs-sub { color: var(--muted); margin: 6px 0 0; }
+
+.cs-boss {
+  margin: 0;
+  background: var(--pink);
+  border: 2px solid var(--ink);
+  padding: 6px 12px;
+  font: 600 15px var(--display);
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.cs-k {
+  font: 700 18px var(--display);
+  margin: 0 0 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cs-k::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--pink-dark);
+  border: 2px solid var(--ink);
+}
+
+.cs-mission p { margin: 0 0 0.8em; line-height: 1.6; }
+
+.cs-lcd {
+  background: var(--lcd);
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 6px var(--lcd-edge);
+  padding: 16px;
+  color: var(--lcd-ink);
+}
+
+.cs-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 4px;
+  align-items: center;
+}
+
+.cs-steps li { display: flex; align-items: center; gap: 4px; }
+.cs-steps li + li::before { content: "▸"; font: 22px "VT323", monospace; opacity: 0.7; }
+
+.cs-st {
+  font: 21px/1 "VT323", monospace;
+  border: 2px solid var(--lcd-ink);
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--lcd-ink);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.cs-st.done { background: var(--lcd-edge); }
+.cs-st.on { background: var(--lcd-ink); color: var(--lcd); }
+.cs-st.chk { border-style: dashed; }
+
+.cs-screen {
+  font: 22px/1.25 "VT323", monospace;
+  margin: 14px 0 0;
+  min-height: 4.2em;
+  border-top: 2px dashed var(--lcd-ink);
+  padding-top: 10px;
+}
+
+.cs-screen b { font-weight: 400; background: var(--lcd-ink); color: var(--lcd); padding: 0 4px; }
+
+.cs-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+.cs-ctrl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+.cs-btn {
+  font: 600 15px var(--display);
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 8px 12px;
+  min-height: 40px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cs-btn:hover { background: var(--pink); }
+.cs-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.cs-btn.go { background: var(--lime); }
+
+.cs-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
+  gap: 12px;
+  margin: 26px 0;
+}
+
+.cs-score { border: 2px solid var(--ink); background: var(--white); padding: 12px 14px; }
+.cs-score b { display: block; font: 700 clamp(26px, 2.8vw, 34px)/1.05 var(--display); color: #3d6b14; overflow-wrap: anywhere; }
+.cs-score span { display: block; font-size: 14px; line-height: 1.35; margin-top: 6px; }
+
+.cs-inv {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+  gap: 8px;
+}
+
+.cs-inv li { border: 2px solid var(--ink); background: var(--white); padding: 8px 10px; font-size: 14px; line-height: 1.35; }
+.cs-inv b { display: block; font: 600 16px var(--display); }
+
+.cs-lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.cs-lessons ul { margin: 0; padding-left: 20px; }
+.cs-lessons li { margin-bottom: 6px; line-height: 1.5; }
+
+.cs-galbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 26px; }
+
+.cs-gal {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 12px;
+  margin-top: 10px;
+}
+
+.cs-gal > * { flex: 0 0 min(80%, 560px); scroll-snap-align: start; border: 2px solid var(--ink); background: var(--white); }
+.cs-gal img, .cs-gal video { width: 100%; height: auto; display: block; }
+
+.cs-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+@media (max-width: 800px) {
+  .cs-grid, .cs-lessons { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-win { animation: none; }
+}

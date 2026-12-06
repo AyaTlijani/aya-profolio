@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "hero.eyebrow": "DATA SCIENCE & AI ENGINEERING",
 
       "hero.description":
-        "Computer Science engineering student specializing in Data Science and Artificial Intelligence, interested in machine learning, data, research and software engineering.",
+        "Computer Science engineering student in Data Science & AI. My quest: building AI you can trust: systems that cite their sources, check their own work, or say “I don't know”.",
 
       "hero.explore":
         "explore my work ↘",
@@ -74,22 +74,22 @@ document.addEventListener("DOMContentLoaded", () => {
       /* SECTIONS */
 
       "sections.about":
-        "ABOUT",
+        "THE PLAYER",
 
       "sections.experience":
-        "EXPERIENCE",
+        "QUESTS COMPLETED",
 
       "sections.projects":
-        "PROJECTS",
+        "LEVELS · WHAT I BUILT",
 
       "sections.skills":
-        "SKILLS",
+        "INVENTORY",
 
       "sections.education":
-        "EDUCATION",
+        "TRAINING GROUNDS",
 
       "sections.contact":
-        "CONTACT",
+        "SAVE POINT",
 
       /* ABOUT */
 
@@ -144,10 +144,10 @@ document.addEventListener("DOMContentLoaded", () => {
         "AI Engineering Intern",
 
       "experience.amsys.bullet1":
-        "Actively contributing to AI research and development, working on advanced computer vision and deep learning solutions.",
+        "Built a computer vision pipeline for automatic image and video analysis, from data preprocessing to inference.",
 
       "experience.amsys.bullet2":
-        "Supporting the development, experimentation, and evaluation of AI models and intelligent systems.",
+        "Trained, tested and evaluated deep learning models for image classification.",
 
       "experience.esprim.role":
         "Data Science Intern",
@@ -188,13 +188,13 @@ document.addEventListener("DOMContentLoaded", () => {
         "RAG System for Verified Literature Reviews.",
 
       "projects.scilit.description1":
-        "Built an end-to-end RAG system that answers research questions over 1,109 NLP papers, combining hybrid retrieval (BM25 + dense embeddings) with a local LLM that writes cited literature reviews.",
+        "End-to-end RAG system over 1,109 NLP papers (68,510 passages): hybrid retrieval (BM25 + BGE-M3, reranking) and a local LLM that writes literature reviews where every sentence is checked against its source — 0 fabricated citations out of 1,202.",
 
       "projects.scilit.description2":
-        "Added an automatic fact-checking step that verifies every generated sentence against the source papers: 95% of sentences pass, each linked to its exact source.",
+        "A 3-stage generation (read, plan, write) raised the share of sentences supported by their source from 43% to 90%.",
 
       "projects.scilit.description3":
-        "Fine-tuned SciBERT for scientific sentence classification (0.749 macro-F1) and reproduced a published benchmark result (0.855 F1).",
+        "Multilingual query rewriting (French, Arabic, Tunisian dialect): Arabic Recall@10 from 0.35 to 0.52. Fine-tuned SciBERT (0.855 macro-F1, on par with published results).",
 
       "projects.mimo.type":
         "AI AGENT · VOICE · DESKTOP APP",
@@ -552,7 +552,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "DATA SCIENCE & INTELLIGENCE ARTIFICIELLE",
 
       "hero.description":
-        "Étudiante en cycle ingénieur en informatique, spécialisée en science des données et en intelligence artificielle, avec un intérêt pour l’apprentissage automatique, l’analyse de données, la recherche et le développement logiciel.",
+        "Élève ingénieure en informatique, spécialité Data Science & IA. Ma quête : construire des IA dignes de confiance : des systèmes qui citent leurs sources, vérifient leur travail, ou savent dire « je ne sais pas ».",
 
       "hero.explore":
         "découvrir mes projets ↘",
@@ -589,22 +589,22 @@ document.addEventListener("DOMContentLoaded", () => {
       /* SECTIONS */
 
       "sections.about":
-        "À PROPOS",
+        "LA JOUEUSE",
 
       "sections.experience":
-        "EXPÉRIENCE",
+        "QUÊTES ACCOMPLIES",
 
       "sections.projects":
-        "PROJETS",
+        "NIVEAUX · CE QUE J’AI CONSTRUIT",
 
       "sections.skills":
-        "COMPÉTENCES",
+        "INVENTAIRE",
 
       "sections.education":
-        "FORMATION",
+        "TERRAINS D’ENTRAÎNEMENT",
 
       "sections.contact":
-        "CONTACT",
+        "POINT DE SAUVEGARDE",
 
       /* ABOUT */
 
@@ -659,10 +659,10 @@ document.addEventListener("DOMContentLoaded", () => {
         "Stagiaire ingénieure IA",
 
       "experience.amsys.bullet1":
-        "Contribution active à la recherche et au développement en IA, sur des solutions avancées de vision par ordinateur et d’apprentissage profond.",
+        "Développement d’un pipeline de vision par ordinateur pour l’analyse automatique d’images et de vidéos, du prétraitement des données jusqu’à l’inférence.",
 
       "experience.amsys.bullet2":
-        "Participation au développement, à l’expérimentation et à l’évaluation de modèles d’IA et de systèmes intelligents.",
+        "Entraînement, expérimentation et évaluation de modèles de deep learning pour la classification d’images.",
 
       "experience.esprim.role":
         "Stagiaire en science des données",
@@ -703,13 +703,13 @@ document.addEventListener("DOMContentLoaded", () => {
         "Système RAG pour des états de l’art vérifiés.",
 
       "projects.scilit.description1":
-        "Conception d’un système RAG de bout en bout qui répond à des questions de recherche sur 1 109 articles de NLP, en combinant une recherche hybride (BM25 + embeddings denses) et un LLM local qui rédige des états de l’art cités.",
+        "Système RAG de bout en bout sur 1 109 articles de NLP (68 510 passages) : recherche hybride (BM25 + BGE-M3, reranking) et un LLM local qui rédige des revues où chaque phrase est vérifiée face à sa source : 0 citation inventée sur 1 202.",
 
       "projects.scilit.description2":
-        "Ajout d’une étape de vérification automatique qui confronte chaque phrase générée aux articles sources : 95 % des phrases sont validées, chacune reliée à sa source exacte.",
+        "Une génération en 3 étapes (lecture, plan, rédaction) a porté la part des phrases appuyées par leur source de 43 % à 90 %.",
 
       "projects.scilit.description3":
-        "Fine-tuning de SciBERT pour la classification de phrases scientifiques (0,749 de macro-F1) et reproduction d’un résultat publié (0,855 de F1).",
+        "Réécriture multilingue des requêtes (français, arabe, dialecte tunisien) : Recall@10 en arabe de 0,35 à 0,52. Fine-tuning de SciBERT (0,855 de macro-F1, au niveau des résultats publiés).",
 
       "projects.mimo.type":
         "AGENT IA · VOIX · APPLICATION DESKTOP",
