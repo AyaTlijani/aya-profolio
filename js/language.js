@@ -1278,7 +1278,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       localStorage.setItem(
-        "site-language",
+        "site-lang",
         language
       );
     } catch (error) {
@@ -1325,7 +1325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   try {
     savedLanguage =
-      localStorage.getItem("site-language");
+      localStorage.getItem("site-lang");
   } catch (error) {
     savedLanguage = null;
   }
@@ -1336,7 +1336,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : "en";
 
   let initialLanguage =
-    "en";
+    "fr";
 
 
   if (
@@ -1346,13 +1346,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initialLanguage =
       savedLanguage;
-
-  } else if (
-    browserLanguage.startsWith("fr")
-  ) {
-
-    initialLanguage =
-      "fr";
 
   }
 
