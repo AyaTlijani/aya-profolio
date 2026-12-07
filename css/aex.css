@@ -414,38 +414,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offse
 .chap::before{content:attr(data-num);position:absolute;right:-1vw;top:50%;transform:translateY(-58%);z-index:-1;font:700 clamp(130px,18vw,280px)/1 "Pixelify Sans",monospace;color:rgba(106,76,208,.07);pointer-events:none;letter-spacing:.02em}
 .map,.kit,.train,.exp{isolation:isolate}
 
-/* ================= the explorer (intro) ================= */
-.intro{position:relative;padding:clamp(10px,3vw,40px) 0 clamp(60px,8vw,120px)}
-.introstage{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.62fr) minmax(0,1fr);align-items:center;max-width:1480px;margin:0 auto;min-height:min(60vw,760px)}
-.ingame{grid-column:1/3;grid-row:1;align-self:stretch;position:relative;background:url(../assets/world/explorer.webp) 34% 70%/cover no-repeat;image-rendering:pixelated;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 55%,transparent 92%),linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 55%,transparent 92%),linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent);mask-composite:intersect}
-.tag{position:absolute;z-index:3;font:500 12px var(--mono);letter-spacing:.03em;background:#fff;color:var(--violet);padding:7px 13px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(60,30,140,.5);white-space:nowrap}
-.ingame .tag{left:30%;bottom:22%}
-.arch{grid-column:2;grid-row:1;position:relative;z-index:2;margin:0;justify-self:center;width:min(100%,370px);transform:translateY(var(--ay,0px))}
-.archframe{position:relative;aspect-ratio:3/4.15;border-radius:999px 999px 22px 22px;padding:9px;background:linear-gradient(180deg,#fff8ec 0,#f6d7a4 38%,#c9b6f6 100%);box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 70px rgba(255,190,120,.42),0 70px 100px -60px rgba(60,30,140,.85)}
-.archframe::after{content:"";position:absolute;inset:9px;border-radius:999px 999px 14px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);pointer-events:none}
-.archframe img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:999px 999px 14px 14px}
-.arch .irl{right:-14px;top:14%}
-.thread{position:absolute;left:-64%;bottom:14%;width:64%;height:auto;overflow:visible;z-index:1}
-.thread path{fill:none;stroke:var(--violet);stroke-width:1.6;stroke-dasharray:4 6;opacity:.55;animation:march 1.4s linear infinite}
-@keyframes march{to{stroke-dashoffset:-20}}
-.who{grid-column:3;grid-row:1;padding:0 max(5vw,16px) 0 clamp(28px,4vw,70px)}
+/* ================= the explorer (intro): her portrait inside the portal ================= */
+.intro{position:relative;padding:clamp(30px,5vw,80px) 0 clamp(60px,8vw,120px)}
+.portal{position:relative;width:100%;aspect-ratio:1376/768;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
+.pstage{position:absolute;top:0;left:0;height:100%;aspect-ratio:1376/768}
+.pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.face{position:absolute;left:17.66%;top:28.26%;width:27.62%;height:49.48%;margin:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 0 40px 10px rgba(220,205,255,.75),inset 0 0 30px rgba(255,255,255,.5);animation:portal 6s ease-in-out infinite}
+.face img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.face::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 24px 6px rgba(235,225,255,.85);pointer-events:none}
+@keyframes portal{50%{box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 56px 16px rgba(220,205,255,.95),inset 0 0 30px rgba(255,255,255,.5)}}
+.introbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,6vw,100px);align-items:end;margin-top:clamp(-40px,-3vw,-10px);position:relative}
+.ihead h2{font-size:clamp(38px,5vw,76px);letter-spacing:-.03em}
+.itext p{color:var(--soft);max-width:56ch;font-size:clamp(17px,1.3vw,19px)}
+@media(max-width:860px){
+ .portal{aspect-ratio:688/768}
+ .pstage{left:-12.94%}
+ .introbody{grid-template-columns:1fr;gap:18px;margin-top:0}
+ .sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+}
 .hello{font:600 clamp(20px,1.9vw,26px) var(--display);color:var(--violet);margin:0 0 12px}
-.who h2{font-size:clamp(32px,3.6vw,54px);margin-bottom:22px}
-.who p:not(.label):not(.hello){color:var(--soft);max-width:48ch}
 .sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(16px,2.4vw,36px);margin:clamp(30px,4vw,56px) 0 0}
 .sheet div{padding:16px 0 0;border-top:2px solid var(--ink)}
 .sheet dt{font:500 12px var(--mono);color:var(--violet);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
 .sheet dd{margin:0;font:600 16px/1.45 Inter,sans-serif;color:var(--ink)}
 .sheet .hot{border-top-color:var(--pink)}
 .sheet .hot dd{color:var(--violet)}
-@media(max-width:960px){
- .introstage{grid-template-columns:1fr;min-height:0}
- .ingame{grid-column:1;height:66vw;-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 70%,transparent)}
- .arch{grid-column:1;grid-row:2;width:min(64vw,330px);margin-top:-30vw}
- .thread{display:none}
- .who{grid-column:1;grid-row:3;padding:36px max(5vw,16px) 0}
- .sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
-}
 
 /* ================= expeditions opener ================= */
 .exphead{display:block}
@@ -603,3 +596,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offse
 .idea{position:static;margin:clamp(50px,7vw,100px) 0 0;text-align:center}
 .finale{margin-top:0}
 @media(max-width:700px){.chap::before{display:none}}
+@media(max-width:860px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
+
+/* long, eased fades so the art melts into the white page (no visible edge) */
+.htop{position:relative;z-index:2}
+.world{margin-top:calc(-1 * clamp(90px,12vw,230px));-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.04) 8%,rgba(0,0,0,.14) 16%,rgba(0,0,0,.32) 24%,rgba(0,0,0,.56) 32%,rgba(0,0,0,.8) 40%,#000 48%,#000 74%,rgba(0,0,0,.7) 82%,rgba(0,0,0,.35) 90%,rgba(0,0,0,.1) 96%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.04) 8%,rgba(0,0,0,.14) 16%,rgba(0,0,0,.32) 24%,rgba(0,0,0,.56) 32%,rgba(0,0,0,.8) 40%,#000 48%,#000 74%,rgba(0,0,0,.7) 82%,rgba(0,0,0,.35) 90%,rgba(0,0,0,.1) 96%,transparent 100%)}
+.intro{padding-top:0;margin-top:calc(-1 * clamp(40px,6vw,110px))}
+.portal{-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 15%,rgba(0,0,0,.65) 22%,#000 30%,#000 76%,rgba(0,0,0,.6) 86%,rgba(0,0,0,.2) 94%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 15%,rgba(0,0,0,.65) 22%,#000 30%,#000 76%,rgba(0,0,0,.6) 86%,rgba(0,0,0,.2) 94%,transparent 100%)}
+@media(max-width:860px){.world{margin-top:-40px}.intro{margin-top:-20px}}
