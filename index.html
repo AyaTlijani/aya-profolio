@@ -1,275 +1,2011 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aya Tlijani — Data Science & AI</title>
-<meta name="description" content="Portfolio of Aya Tlijani, Computer Science engineering student specializing in Data Science and Artificial Intelligence.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/aex.css?v=202612070410">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Aya Tlijani — Data Science & AI</title>
+
+  <meta
+    name="description"
+    content="Portfolio of Aya Tlijani, Computer Science engineering student specializing in Data Science and Artificial Intelligence."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/main.css?v=202612062230">
+  <link rel="stylesheet" href="css/sections.css?v=202612062230">
+  <link rel="stylesheet" href="css/responsive.css?v=202612062230">
+  <link rel="stylesheet" href="css/enhancements.css?v=202612062230">
+  <link rel="stylesheet" href="css/polish.css?v=202612062230">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap">
+  <link rel="stylesheet" href="css/pixel.css?v=202612070600">
+
+  <script>
+    /* Apply the saved theme before the page paints (no flash). */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("site-theme"); } catch (e) {}
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 </head>
+
 <body>
 
-<nav class="nav" aria-label="Main"><div class="navin">
-  <a class="mark" href="#home">AYA.EXE</a>
-  <div class="links"><a href="#home" class="on" data-i18n="nav.home">home</a><a href="#experience" data-i18n="nav.experience">experience</a><a href="#map" data-i18n="nav.projects">projects</a><a href="#skills" data-i18n="nav.skills">skills</a><a href="#education" data-i18n="nav.education">education</a><a href="#contact" data-i18n="nav.contact">contact</a></div>
-  <p class="where" aria-live="polite"><span data-i18n="aex.where">Currently exploring</span><b id="where">The Observatory</b></p>
-  <div class="langs" role="group" aria-label="Language"><button type="button" data-language="en" aria-pressed="true" class="active">EN</button><button type="button" data-language="fr" aria-pressed="false">FR</button></div>
-</div><i class="progress" id="prog"></i></nav>
+  <!-- ================= NAV ================= -->
 
-<header class="hero" id="home">
-  <div class="wrap htop">
-    <div>
-      <h1 class="hname">Aya <span>Tlijani</span></h1>
-      <p class="hrole" data-i18n="hero.eyebrow">DATA SCIENCE &amp; AI ENGINEERING</p>
-    </div>
-    <div>
-      <p class="tagline" id="typed" aria-label="Building intelligent systems. Exploring how machines learn.">Building intelligent systems. Exploring how machines learn.</p>
-      <p class="interests">RAG / LLM Agents / GNNs / Reinforcement Learning / Computer Vision</p>
-      <div class="ctas"><a class="btn go" href="#experience" data-i18n="aex.start">Start your adventure →</a><a class="btn" href="https://github.com/AyaTlijani" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/aya-tlijani-19489a317/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="#" data-cv data-i18n="hero.downloadCV">download CV</a></div>
-    </div>
-  </div>
-  <div class="world" role="img" aria-label="A floating research city above the clouds, The Observatory at its centre; an explorer and a white bunny watch it from a cliff">
-    <div class="layer" id="wl"><img src="assets/world/world.webp" alt=""><div class="wsign" aria-hidden="true"><div>THE OBSERVATORY<small>Step inside...</small></div></div></div>
-  </div>
-</header>
+  <header class="taskbar">
+    <div class="taskbar-inner">
 
-<section class="intro" id="about">
-  <div class="portal">
-    <div class="pstage">
-      <img class="pbg" src="assets/world/portal.webp" alt="A floating ring of vines, flowers and golden orbits facing The Observatory" width="1376" height="768">
-      <figure class="face"><img src="assets/profile-photo.jpg" alt="Portrait of Aya Tlijani" width="1200" height="1600"></figure>
-    </div>
-  </div>
-  <div class="wrap introbody">
-    <div class="ihead">
-      <p class="label" data-i18n="aex.player">Player 1 · The explorer</p>
-      <p class="hello" data-i18n="about.hello">Hi! I'm Aya ✦</p>
-      <h2 data-i18n="about.title">A little bit about me.</h2>
-    </div>
-    <div class="itext">
-      <p data-i18n="about.paragraph1">Aya is an engineering student in Computer Science, specializing in Data Science and Artificial Intelligence, with experience in data analysis, machine learning, research and software development.</p>
-      <p data-i18n="about.paragraph2">Her work moves between research, applied AI and practical engineering — from graph-based optimization to educational data and deep learning projects.</p>
-    </div>
-  </div>
-  <div class="wrap">
-    <dl class="sheet">
-      <div><dt data-i18n="aex.homebase">Home base</dt><dd data-i18n="terminal.city">Monastir, Tunisia</dd></div>
-      <div><dt data-i18n="aex.guild">Training</dt><dd data-i18n="aex.guildv">ESPRIM · Engineering degree, Data Science &amp; AI</dd></div>
-      <div><dt data-i18n="aex.fieldsk">Fields</dt><dd data-i18n="aex.fieldsv">Data Science · AI · Machine Learning · Software Development</dd></div>
-      <div class="hot"><dt data-i18n="aex.quest">Current quest</dt><dd data-i18n="aex.pfe">End-of-studies internship (PFE) from February 2027</dd></div>
-    </dl>
-  </div>
-</section>
+      <a href="#home" class="logo">
+        <span class="logo-icon">✦</span>
+        Aya Tlijani
+      </a>
 
-<section class="exp" id="experience" data-where="Chapter I · Expeditions">
-  <div class="wrap">
-    <div class="exphead chap" data-num="I">
-      <div><p class="label" data-i18n="aex.ch1">Chapter I · Expeditions</p><h2 data-i18n="experience.title">Where I've been building.</h2></div>
-      <ol class="pillars">
-        <li><a href="#x-uel"><span data-i18n="aex.pR">Research</span><b>University of East London</b><time data-i18n="date.ueljul">JUL 2026 — NOV 2026</time></a></li>
-        <li><a href="#x-amsys"><span data-i18n="aex.pE">AI engineering</span><b>AMSYS Consulting</b><time data-i18n="date.amsys">AUG 2026 — DEC 2026</time></a></li>
-        <li><a href="#x-esprim"><span data-i18n="aex.pD">Data science</span><b>ESPRIM · I5-Assist</b><time data-i18n="date.esprim">JUL 2026 — AUG 2026</time></a></li>
-      </ol>
-    </div>
-    <div class="trail" id="trail"><i class="lit" id="lit"></i>
+      <nav id="main-nav">
+        <a href="#home" data-i18n="nav.home">home</a>
+        <a href="#about" data-i18n="nav.about">about</a>
+        <a href="#experience" data-i18n="nav.experience">experience</a>
+        <a href="#projects" data-i18n="nav.projects">projects</a>
+        <a href="#skills" data-i18n="nav.skills">skills</a>
+        <a href="#education" data-i18n="nav.education">education</a>
+        <a href="#contact" data-i18n="nav.contact">contact</a>
+      </nav>
 
-      <article class="leg feat" id="x-uel">
-        <div class="badge"><div class="orb"><img src="assets/world/uel-logo.webp" alt="University of East London logo"></div><time data-i18n="date.ueljul">JUL 2026 — NOV 2026</time></div>
-        <div>
-          <h3 class="org">University of East London <small data-i18n="experience.uel.lab">/ Research Laboratory</small></h3>
-          <p class="role" data-i18n="experience.uel.role">Junior Research Assistant · Remote</p>
-          <div class="featgrid">
-            <div>
-              <p class="mission" data-i18n="experience.uel.description">GNN-Based Reinforcement Learning for Project Scheduling</p>
-              <ol class="did">
-                <li data-i18n="experience.uel.bullet1">Developed graph neural network policies using PPO and self-labeling to solve the Resource-Constrained Project Scheduling Problem (RCPSP), benchmarking against classical scheduling heuristics.</li>
-                <li data-i18n="experience.uel.bullet2">Investigated LFT-anchored learning and conducted reproducible experiments across PSPLIB instances with up to 120 activities, statistical testing, and comparative evaluation.</li>
-                <li data-i18n="experience.uel.bullet3">Co-authored a research paper examining fair benchmarking and learned scheduling policies, currently under review.</li>
-              </ol>
-              <p class="tags"><strong data-i18n="aex.builtWith">Built with</strong><span>Python</span><span>PyTorch</span><span>GNNs</span><span>Deep Reinforcement Learning</span></p>
+      <!-- LANGUAGE SWITCH -->
+      <div class="language-switch" aria-label="Language selector">
+
+        <button
+          type="button"
+          class="language-button active"
+          data-language="en"
+        >EN</button>
+
+        <span>/</span>
+
+        <button
+          type="button"
+          class="language-button"
+          data-language="fr"
+        >FR</button>
+
+      </div>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Switch light / dark mode"
+        data-i18n-aria="ui.theme"
+        aria-pressed="false"
+      >
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☼</span>
+      </button>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Open menu"
+        aria-controls="main-nav"
+        aria-expanded="false"
+        data-i18n-aria="nav.openMenu"
+      >☰</button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+
+    <section id="home" class="hero section">
+      <div class="hero-blob hero-blob-one" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-two" aria-hidden="true"></div>
+
+      <div class="cloud cloud-one">☁</div>
+      <div class="cloud cloud-two">☁</div>
+
+      <div class="star star-one">✦</div>
+      <div class="star star-two">✧</div>
+      <div class="star star-three">✦</div>
+
+      <div class="hero-grid">
+
+        <div class="hero-copy">
+
+          <div class="online-badge">
+            <span></span>
+            online
+          </div>
+
+          <p class="eyebrow">
+            <span class="spark" aria-hidden="true">✦</span>
+            <span data-i18n="hero.eyebrow">DATA SCIENCE & AI ENGINEERING</span>
+          </p>
+
+          <h1>
+            Aya<br>
+            <span class="name-mark">Tlijani</span>
+          </h1>
+
+          <p
+            class="hero-text"
+            data-i18n="hero.description"
+          >
+            Computer Science engineering student specializing in
+            Data Science and Artificial Intelligence, interested in
+            machine learning, data, research and software engineering.
+          </p>
+
+          <p class="hero-rotate">
+            <span data-i18n="hero.into">currently working on</span>
+            <span class="rotate-word" id="rotate-word">RAG systems</span>
+          </p>
+
+          <div class="hero-buttons">
+
+            <a
+              href="#projects"
+              class="button primary"
+              data-i18n="hero.explore"
+            >
+              explore my work ↘
+            </a>
+
+            <button
+              type="button"
+              class="button secondary"
+              id="cv-choice-button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              data-i18n="hero.downloadCV"
+            >
+              download CV
+            </button>
+
+          </div>
+
+          <div class="hero-links">
+
+            <a
+              href="https://github.com/AyaTlijani"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/aya-tlijani-19489a317/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+          <span class="sticker sticker-one" data-i18n="hero.sticker1">✦ research @ UEL</span>
+          <span class="sticker sticker-two">python ♡ data</span>
+          <span class="sticker sticker-three">RAG · LLM agents</span>
+          <span class="sticker sticker-four" data-i18n="hero.sticker4">Monastir, TN ✦</span>
+
+        <div class="retro-window hero-window">
+
+          <div class="window-header blue-header">
+
+            <div class="window-controls">
+              <button>_</button>
+              <button>□</button>
+              <button>×</button>
             </div>
-            <div>
-              <div class="gnn" aria-hidden="true"><svg viewBox="0 0 300 300"><g id="gnn"></g></svg></div><p class="gnote" data-i18n="aex.gnnNote">Illustration: information passing between connected nodes, the idea behind a GNN.</p>
+
+            <span>~/aya</span>
+
+          </div>
+
+          <div class="window-body terminal">
+
+            <div class="terminal-top">
+              <span>
+                ◉ <span data-i18n="terminal.system">SYSTEM</span>
+              </span>
+
+              <span data-i18n="terminal.online">
+                ONLINE
+              </span>
             </div>
+
+            <p>
+              <b>guest@aya</b>:~$
+              <span data-i18n="terminal.helloCommand">hello</span>
+            </p>
+
+            <div
+              class="terminal-box"
+              data-i18n="terminal.welcome"
+            >
+              Welcome to Aya's little corner
+              of the internet ♡
+            </div>
+
+            <p>
+              <b>guest@aya</b>:~$
+              <span data-i18n="terminal.field">field</span>
+            </p>
+
+            <div class="terminal-value">
+              <span data-i18n="about.ds">Data Science</span><br>
+              <span data-i18n="about.ai">Artificial Intelligence</span>
+            </div>
+
+            <p>
+              <b>guest@aya</b>:~$
+              <span data-i18n="terminal.location">location</span>
+            </p>
+
+            <div
+              class="terminal-value"
+              data-i18n="terminal.city"
+            >
+              Monastir, Tunisia
+            </div>
+
+            <form class="terminal-input" id="terminal-form" autocomplete="off">
+
+              <label for="terminal-command">
+                <b>guest@aya</b>:~$
+              </label>
+
+              <input
+                type="text"
+                id="terminal-command"
+                spellcheck="false"
+                autocapitalize="off"
+                aria-label="Terminal command"
+                data-i18n-aria="terminal.inputLabel"
+              >
+
+              <span
+                class="terminal-hint"
+                data-i18n="terminal.hint"
+              >type <b>help</b> + enter</span>
+
+            </form>
+
+            <div
+              class="terminal-output"
+              id="terminal-output"
+              aria-live="polite"
+            ></div>
+
+            <div class="terminal-bottom">
+
+              <span data-i18n="terminal.status">
+                STATUS
+              </span>
+
+              <strong data-i18n="terminal.available">
+                AVAILABLE
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+      </div>
+
+      <div
+        class="scroll-hint"
+        data-i18n="hero.scroll"
+      >
+        ↓ scroll to enter
+      </div>
+
+    </section>
+
+    <div class="hero-band" aria-hidden="true">
+      <div class="hero-band-track"><span>Python</span><b>✦</b><span>PyTorch</span><b>✦</b><span>RAG</span><b>✦</b><span>LLM agents</span><b>✦</b><span>Graph Neural Networks</span><b>✦</b><span>Reinforcement learning</span><b>✦</b><span>Computer vision</span><b>✦</b><span>NLP</span><b>✦</b><span>FastAPI</span><b>✦</b><span>Optimization</span><b>✦</b><span>Python</span><b>✦</b><span>PyTorch</span><b>✦</b><span>RAG</span><b>✦</b><span>LLM agents</span><b>✦</b><span>Graph Neural Networks</span><b>✦</b><span>Reinforcement learning</span><b>✦</b><span>Computer vision</span><b>✦</b><span>NLP</span><b>✦</b><span>FastAPI</span><b>✦</b><span>Optimization</span><b>✦</b></div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about" class="section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">
+          01 /
+          <span data-i18n="sections.about">
+            ABOUT
+          </span>
+        </p>
+
+        <h2 data-i18n="about.title">
+          A little bit about me.
+        </h2>
+
+      </div>
+
+      <div class="about-grid">
+
+        <div class="retro-window photo-window">
+
+          <div class="window-header purple-header">
+
+            <div class="window-controls">
+              <button>_</button>
+              <button>□</button>
+              <button>×</button>
+            </div>
+
+            <span>photo.jpg</span>
+
+          </div>
+
+          <div class="photo-area">
+
+            <img
+              src="assets/profile-photo.jpg"
+              alt="Portrait of Aya Tlijani"
+              id="profile-photo"
+            >
+
+          </div>
+
+          <div class="window-status">
+
+            <span data-i18n="about.location">
+              MONASTIR / TUNISIA
+            </span>
+
+            <span>♡</span>
+
+          </div>
+
+        </div>
+
+        <div class="about-content">
+
+          <div
+            class="speech-bubble"
+            data-i18n="about.hello"
+          >
+            Hi! I'm Aya ✦
+          </div>
+
+          <p data-i18n="about.paragraph1">
+            Aya is an engineering student in Computer Science,
+            specializing in Data Science and Artificial Intelligence,
+            with experience in data analysis, machine learning,
+            research and software development.
+          </p>
+
+          <p data-i18n="about.paragraph2">
+            Her work moves between research, applied AI and
+            practical engineering — from graph-based optimization
+            to educational data and deep learning projects.
+          </p>
+
+          <div class="about-grid-small">
+
+            <div>
+              <strong>DS</strong>
+              <span data-i18n="about.ds">
+                Data Science
+              </span>
+            </div>
+
+            <div>
+              <strong>AI</strong>
+              <span data-i18n="about.ai">
+                Artificial Intelligence
+              </span>
+            </div>
+
+            <div>
+              <strong>ML</strong>
+              <span data-i18n="about.ml">
+                Machine Learning
+              </span>
+            </div>
+
+            <div>
+              <strong>DEV</strong>
+              <span data-i18n="about.dev">
+                Software Development
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+
+    <section id="experience" class="section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">
+          02 /
+          <span data-i18n="sections.experience">
+            EXPERIENCE
+          </span>
+        </p>
+
+        <h2 data-i18n="experience.title">
+          Where I've been building.
+        </h2>
+
+      </div>
+
+      <div class="experience-list">
+
+        <!-- UEL -->
+
+        <article class="experience-card lavender">
+
+          <div class="card-decoration">✦</div>
+
+          <div class="experience-company">
+
+            <div class="company-logo">
+              <img
+                src="assets/uel-logo.png"
+                alt="University of East London logo"
+              >
+            </div>
+
+            <div class="company-info">
+
+              <span class="date" data-i18n="date.ueljul">
+                JUL 2026 — NOV 2026
+              </span>
+
+              <h3>
+                University of East London
+                <small data-i18n="experience.uel.lab">
+                  / Research Laboratory
+                </small>
+              </h3>
+
+              <p
+                class="role"
+                data-i18n="experience.uel.role"
+              >
+                Junior Research Assistant · Remote
+              </p>
+
+            </div>
+
+          </div>
+
+          <p data-i18n="experience.uel.description">
+            <b>GNN-Based Reinforcement Learning for Project Scheduling</b>
+          </p>
+
+          <ul>
+
+            <li data-i18n="experience.uel.bullet1">
+              Developed graph neural network policies using PPO and self-labeling to solve the
+              Resource-Constrained Project Scheduling Problem (RCPSP), benchmarking against
+              classical scheduling heuristics.
+            </li>
+
+            <li data-i18n="experience.uel.bullet2">
+              Investigated LFT-anchored learning and conducted reproducible experiments across
+              PSPLIB instances with up to 120 activities, statistical testing, and comparative
+              evaluation.
+            </li>
+
+            <li data-i18n="experience.uel.bullet3">
+              Co-authored a research paper examining fair benchmarking and learned scheduling
+              policies, currently under review.
+            </li>
+
+          </ul>
+
+          <div class="tags">
+            <span>Python</span>
+            <span>PyTorch</span>
+            <span>GNNs</span>
+            <span>Deep Reinforcement Learning</span>
+          </div>
+
+        </article>
+
+        <!-- AMSYS -->
+
+        <article class="experience-card blue">
+
+          <div class="card-decoration">✧</div>
+
+          <div class="experience-company">
+
+            <div class="company-logo">
+              <img
+                src="assets/amsys-logo.png"
+                alt="AMSYS Consulting logo"
+              >
+            </div>
+
+            <div class="company-info">
+
+              <span class="date" data-i18n="date.amsys">
+                AUG 2026 — DEC 2026
+              </span>
+
+              <h3>
+                AMSYS Consulting
+              </h3>
+
+              <p
+                class="role"
+                data-i18n="experience.amsys.role"
+              >
+                AI Engineering Intern
+              </p>
+
+            </div>
+
+          </div>
+
+          <ul>
+
+            <li data-i18n="experience.amsys.bullet1">
+              Actively contributing to AI research and development, working on advanced
+              computer vision and deep learning solutions.
+            </li>
+
+            <li data-i18n="experience.amsys.bullet2">
+              Supporting the development, experimentation, and evaluation of AI models and
+              intelligent systems.
+            </li>
+
+          </ul>
+
+          <div class="tags">
+            <span>AI Research &amp; Development</span>
+            <span>Computer Vision</span>
+            <span>Deep Learning</span>
+            <span>Generative AI</span>
+          </div>
+
+        </article>
+
+        <!-- ESPRIM -->
+
+        <article class="experience-card lavender-blue">
+
+          <div class="card-decoration">★</div>
+
+          <div class="experience-company">
+
+            <div class="company-logo">
+              <img
+                src="assets/esprim-logo.png"
+                alt="ESPRIM logo"
+              >
+            </div>
+
+            <div class="company-info">
+
+              <span class="date" data-i18n="date.esprim">
+                JUL 2026 — AUG 2026
+              </span>
+
+              <h3>
+                ESPRIM
+                <small>/ I5-Assist</small>
+              </h3>
+
+              <p
+                class="role"
+                data-i18n="experience.esprim.role"
+              >
+                Data Science Intern
+              </p>
+
+            </div>
+
+          </div>
+
+          <p data-i18n="experience.esprim.description">
+            <b>Learning Analytics &amp; Competency Assessment</b>
+          </p>
+
+          <ul>
+
+            <li data-i18n="experience.esprim.bullet1">
+              Developed an NLP pipeline using text classification and weak
+              supervision to assess student competencies from AI interaction logs.
+            </li>
+
+            <li data-i18n="experience.esprim.bullet2">
+              Built an interactive dashboard for competency assessment,
+              evidence-based scoring, student profiling, and learning
+              progression analysis.
+            </li>
+
+          </ul>
+
+          <div class="tags">
+            <span>Python</span>
+            <span>NLP</span>
+            <span>Machine Learning</span>
+            <span>scikit-learn</span>
+            <span>Streamlit</span>
+          </div>
+
+          <button
+            type="button"
+            class="project-thumb exp-thumb"
+            data-gallery="esprim"
+            aria-label="Learning Analytics — open screenshots"
+          >
+            <span class="project-thumb-bar" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <img
+              src="assets/esprim-1.png"
+              alt="Learning Analytics dashboard screenshot"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="project-thumb-chip" aria-hidden="true">03 ↗</span>
+          </button>
+
+          <div class="project-actions">
+            <button
+              class="view-photos-button"
+              type="button"
+              data-gallery="esprim"
+            >
+              <span>✦</span>
+              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
+              <b>03 ↗</b>
+            </button>
+          </div>
+
+        </article>
+
+
+      </div>
+
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+
+    <section id="projects" class="section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">
+          03 /
+          <span data-i18n="sections.projects">
+            PROJECTS
+          </span>
+        </p>
+
+        <h2 data-i18n="projects.title">
+          Things I've made.
+        </h2>
+
+      </div>
+
+      <!-- SCILIT -->
+
+      <article class="project-card lavender-project has-thumb">
+
+        <button
+          type="button"
+          class="project-thumb"
+          data-gallery="scilit"
+          aria-label="SciLit — open screenshots"
+        >
+          <span class="project-thumb-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <img
+            src="assets/scilit-1.png"
+            alt="SciLit home page"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="project-thumb-chip" aria-hidden="true">04 ↗</span>
+        </button>
+
+        <div class="project-content">
+
+          <div class="project-topline">
+
+            <span class="project-number">
+              01
+            </span>
+
+            <span
+              class="project-type"
+              data-i18n="projects.scilit.type"
+            >
+              NLP · RAG · LLM
+            </span>
+
+          </div>
+
+          <h3>
+            SciLit
+          </h3>
+
+          <p
+            class="project-sub"
+            data-i18n="projects.scilit.sub"
+          >
+            RAG System for Verified Literature Reviews.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.scilit.description1"
+          >
+            Built an end-to-end RAG system that answers research questions over 1,109 NLP papers, combining hybrid retrieval (BM25 + dense embeddings) with a local LLM that writes cited literature reviews.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.scilit.description2"
+          >
+            Added an automatic fact-checking step that verifies every generated sentence against the source papers: 95% of sentences pass, each linked to its exact source.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.scilit.description3"
+          >
+            Fine-tuned SciBERT for scientific sentence classification (0.749 macro-F1) and reproduced a published benchmark result (0.855 F1).
+          </p>
+
+          <div class="tools-label">
+
+            <span data-i18n="projects.techStack">
+              TECH STACK
+            </span>
+
+            <span>✦</span>
+
+          </div>
+
+          <div class="project-tools">
+            <span>Python</span>
+            <span>PyTorch</span>
+            <span>Hugging Face</span>
+            <span>RAG</span>
+            <span>LLMs</span>
+            <span>FastAPI</span>
+          </div>
+
+          <div class="project-actions">
+
+            <button
+              class="view-photos-button"
+              type="button"
+              data-gallery="scilit"
+            >
+              <span>✦</span>
+              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
+              <b>04 ↗</b>
+            </button>
+
+            <a
+              class="view-photos-button"
+              href="https://github.com/AyaTlijani/SciLit"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>✦</span>
+              GITHUB
+              <b>↗</b>
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- MIMO -->
+
+      <article class="project-card blue-project has-thumb">
+
+        <button
+          type="button"
+          class="project-thumb"
+          data-gallery="mimo"
+          aria-label="MIMO — open screenshots"
+        >
+          <span class="project-thumb-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <img
+            src="assets/mimo-1.jpg"
+            alt="MIMO home screen"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="project-thumb-chip" aria-hidden="true">05 ↗</span>
+        </button>
+
+        <div class="project-content">
+
+          <div class="project-topline">
+
+            <span class="project-number">
+              02
+            </span>
+
+            <span
+              class="project-type"
+              data-i18n="projects.mimo.type"
+            >
+              AI AGENT · VOICE · DESKTOP APP
+            </span>
+
+          </div>
+
+          <h3>
+            MIMO
+          </h3>
+
+          <p
+            class="project-sub"
+            data-i18n="projects.mimo.sub"
+          >
+            Local Voice-Controlled AI Desktop Companion.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.mimo.description1"
+          >
+            Designed and built a fully local desktop AI companion you talk to by voice: “Hey MIMO” wake word, speech recognition (faster-whisper), neural text-to-speech (Piper) and a tool-calling LLM (Ollama), with no cloud.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.mimo.description2"
+          >
+            Built a secure LLM agent with least-privilege tools (web search, music, timers, games), URL validation and an action audit log, so the model can never touch the user’s files or system.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.mimo.description3"
+          >
+            Created an original animated character with 12 event-driven moods in a cozy lofi room, plus focus timers, three mini-games and 71 automated tests.
+          </p>
+
+          <div class="tools-label">
+
+            <span data-i18n="projects.techStack">
+              TECH STACK
+            </span>
+
+            <span>✦</span>
+
+          </div>
+
+          <div class="project-tools">
+            <span>Electron</span>
+            <span>React</span>
+            <span>TypeScript</span>
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>Ollama</span>
+            <span>Whisper</span>
+          </div>
+
+          <div class="project-actions">
+
+            <button
+              class="view-photos-button"
+              type="button"
+              data-gallery="mimo"
+            >
+              <span>✦</span>
+              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
+              <b>05 ↗</b>
+            </button>
+
+            <a
+              class="view-photos-button demo-button"
+              href="assets/mimo-demo.mp4"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>▶</span>
+              <em data-i18n="projects.watchDemo">WATCH DEMO</em>
+              <b>↗</b>
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- QUERYPILOT -->
+
+      <article class="project-card blue-project has-thumb">
+
+        <button
+          type="button"
+          class="project-thumb"
+          data-gallery="querypilot"
+          aria-label="QueryPilot — open screenshots"
+        >
+          <span class="project-thumb-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <img
+            src="assets/querypilot-1.png"
+            alt="QueryPilot screenshot"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="project-thumb-chip" aria-hidden="true">03 ↗</span>
+        </button>
+
+        <div class="project-content">
+
+          <div class="project-topline">
+
+            <span class="project-number">
+              03
+            </span>
+
+            <span
+              class="project-type"
+              data-i18n="projects.query.type"
+            >
+              LLM AGENTS / TEXT-TO-SQL
+            </span>
+
+          </div>
+
+          <h3>
+            QueryPilot
+          </h3>
+
+          <p
+            class="project-sub"
+            data-i18n="projects.query.sub"
+          >
+            Self-Correcting Text-to-SQL Agent.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.query.description1"
+          >
+            Built a LangGraph-based LLM agent that generates SQL from natural-language questions, executes queries, and automatically diagnoses and repairs failures.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.query.description2"
+          >
+            Evaluated on 200 BIRD Mini-Dev questions across 11 databases using Qwen2.5-Coder 7B and Gemini API; improved execution accuracy from 47% to 51% with Qwen and from 62.5% to 64% with Gemini.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.query.description3"
+          >
+            Implemented a read-only SQL sandbox, tested against 16 write and injection attacks, and exposed database tools to other AI assistants through an MCP server.
+          </p>
+
+          <div class="tools-label">
+
+            <span data-i18n="projects.techStack">
+              TECH STACK
+            </span>
+
+            <span>✦</span>
+
+          </div>
+
+          <div class="project-tools">
+            <span>Python</span>
+            <span>LangGraph</span>
+            <span>LLMs</span>
+            <span>SQL</span>
+            <span>MCP</span>
+          </div>
+
+          <div class="project-actions">
+
+            <button
+              class="view-photos-button"
+              type="button"
+              data-gallery="querypilot"
+            >
+              <span>✦</span>
+              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
+              <b>03 ↗</b>
+            </button>
+
+            <a
+              class="view-photos-button"
+              href="https://github.com/AyaTlijani/querypilot"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>✦</span>
+              GITHUB
+              <b>↗</b>
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- SMARTROUTE -->
+
+      <article class="project-card lavender-project has-thumb">
+
+        <button
+          type="button"
+          class="project-thumb"
+          data-gallery="smartroute"
+          aria-label="SmartRoute — open screenshots"
+        >
+          <span class="project-thumb-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <img
+            src="assets/smartroute-1.png"
+            alt="SmartRoute screenshot"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="project-thumb-chip" aria-hidden="true">05 ↗</span>
+        </button>
+
+        <div class="project-content">
+
+          <div class="project-topline">
+
+            <span class="project-number">
+              04
+            </span>
+
+            <span
+              class="project-type"
+              data-i18n="projects.smart.type"
+            >
+              FULL-STACK / ROUTE OPTIMIZATION
+            </span>
+
+          </div>
+
+          <h3>
+            SmartRoute
+          </h3>
+
+          <p
+            class="project-sub"
+            data-i18n="projects.smart.sub"
+          >
+            Delivery Management &amp; Route Optimization.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.smart.description1"
+          >
+            Developed a full-stack delivery dispatch platform featuring VRPTW route optimization, automated driver assignment, Excel data validation, real-time delivery tracking, and cash reconciliation.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.smart.description2"
+          >
+            Built REST APIs, role-based authentication, interactive dashboards, and delivery analytics with automated end-to-end testing.
+          </p>
+
+          <div class="tools-label">
+
+            <span data-i18n="projects.techStack">
+              TECH STACK
+            </span>
+
+            <span>✦</span>
+
+          </div>
+
+          <div class="project-tools">
+            <span>React</span>
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>OR-Tools</span>
+            <span>SQLite</span>
+          </div>
+
+          <div class="project-actions">
+
+            <button
+              class="view-photos-button"
+              type="button"
+              data-gallery="smartroute"
+            >
+              <span>✦</span>
+              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
+              <b>05 ↗</b>
+            </button>
+
+            <a
+              class="view-photos-button"
+              href="https://github.com/AyaTlijani/SmartRoute"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>✦</span>
+              GITHUB
+              <b>↗</b>
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- ARTISANCONNECT -->
+
+      <article class="project-card artisan-project has-thumb">
+
+        <button
+          type="button"
+          class="project-thumb"
+          data-gallery="artisan"
+          aria-label="ArtisanConnect — open screenshots"
+        >
+          <span class="project-thumb-bar" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <img
+            src="assets/artisanconnect-1.png"
+            alt="ArtisanConnect screenshot"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="project-thumb-chip" aria-hidden="true">03 ↗</span>
+        </button>
+
+        <div class="project-content">
+
+          <div class="project-topline">
+
+            <span class="project-number">
+              05
+            </span>
+
+            <span
+              class="project-type"
+              data-i18n="projects.artisan.type"
+            >
+              FULL-STACK DEVELOPMENT / E-COMMERCE
+            </span>
+
+          </div>
+
+          <h3>
+            ArtisanConnect
+          </h3>
+
+          <p
+            class="project-sub"
+            data-i18n="projects.artisan.sub"
+          >
+            E-commerce Platform for Artisans.
+          </p>
+
+          <p
+            class="project-description"
+            data-i18n="projects.artisan.description"
+          >
+            Developed a desktop (JavaFX) and web (Symfony/PHP)
+            e-commerce application integrating a product catalog,
+            shopping cart, and user management.
+          </p>
+
+          <div class="tools-label">
+
+            <span data-i18n="projects.techStack">
+              TECH STACK
+            </span>
+
+            <span>✦</span>
+
+          </div>
+
+          <div class="project-tools">
+            <span>JavaFX</span>
+            <span>Symfony</span>
+            <span>PHP</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>SQL</span>
+          </div>
+
+          <div class="project-actions">
+
+            <button
+              class="view-photos-button"
+              type="button"
+              data-gallery="artisan"
+            >
+              <span>✦</span>
+              <em data-i18n="projects.viewScreenshots">VIEW SCREENSHOTS</em>
+              <b>03 ↗</b>
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <a
+        class="github-note"
+        href="https://github.com/AyaTlijani"
+        target="_blank"
+        rel="noopener"
+      >
+        <span data-i18n="projects.more">More projects, experiments and code on my GitHub.</span>
+        <b>github.com/AyaTlijani ↗</b>
+      </a>
+
+    </section>
+
+    <!-- ================= PROJECT PHOTO VIEWER ================= -->
+
+    <div
+      class="project-viewer"
+      id="project-viewer"
+      aria-hidden="true"
+    >
+
+      <div class="project-viewer-window">
+
+        <div class="project-viewer-header">
+
+          <span id="viewer-title">
+            Project
+          </span>
+
+          <button
+            type="button"
+            class="viewer-close"
+            aria-label="Close"
+            data-i18n-aria="viewer.close"
+          >
+            ×
+          </button>
+
+        </div>
+
+        <div class="project-viewer-body">
+
+          <button
+            class="viewer-arrow viewer-prev"
+            type="button"
+            aria-label="Previous image"
+            data-i18n-aria="viewer.previous"
+          >
+            ←
+          </button>
+
+          <div class="viewer-image-area">
+
+            <div class="viewer-image-frame">
+
+              <img
+                id="viewer-image"
+                alt=""
+              >
+
+            </div>
+
+            <div class="viewer-counter">
+              <span id="viewer-current">01</span>
+              <span>/</span>
+              <span id="viewer-total">01</span>
+            </div>
+
+          </div>
+
+          <button
+            class="viewer-arrow viewer-next"
+            type="button"
+            aria-label="Next image"
+            data-i18n-aria="viewer.next"
+          >
+            →
+          </button>
+
+        </div>
+
+        <div class="project-viewer-footer">
+
+          <span id="viewer-project-name">
+            <span data-i18n="viewer.preview">PROJECT PREVIEW</span>
+          </span>
+
+          <span data-i18n="viewer.instructions">
+            ← → browse · ESC close
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= SKILLS ================= -->
+
+    <section id="skills" class="section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">
+          04 /
+          <span data-i18n="sections.skills">
+            SKILLS
+          </span>
+        </p>
+
+        <h2 data-i18n="skills.title">
+          My little toolbox.
+        </h2>
+
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-box lavender">
+          <div class="skill-number">01</div>
+          <div class="skill-icon">⌨</div>
+          <h3 data-i18n="skills.languages">
+            Languages
+          </h3>
+          <div class="skill-list">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>Java</span>
+            <span>JavaScript</span>
+            <span>PHP</span>
+            <span>C</span>
+            <span>C#</span>
           </div>
         </div>
-      </article>
 
-      <article class="leg" id="x-amsys">
-        <div class="badge"><div class="orb"><img src="assets/world/amsys-logo.webp" alt="AMSYS Consulting logo"></div><time data-i18n="date.amsys">AUG 2026 — DEC 2026</time></div>
-        <div>
-          <h3 class="org">AMSYS Consulting</h3>
-          <p class="role" data-i18n="experience.amsys.role">AI Engineering Intern</p>
-          <ol class="did" style="margin-top:28px">
-            <li data-i18n="experience.amsys.bullet1">Built a computer vision pipeline for automatic image and video analysis, from data preprocessing to inference.</li>
-            <li data-i18n="experience.amsys.bullet2">Trained, tested and evaluated deep learning models for image classification.</li>
-          </ol>
-          <div class="pipe" aria-hidden="true"><span data-i18n="aex.pipe1">Images &amp; videos</span><i></i><span data-i18n="aex.pipe2">Preprocessing</span><i></i><span data-i18n="aex.pipe3">Deep learning model</span><i></i><span class="end" data-i18n="aex.pipe4">Inference</span></div>
-          <p class="tags"><strong data-i18n="aex.builtWith">Built with</strong><span>AI Research &amp; Development</span><span>Computer Vision</span><span>Deep Learning</span><span>Generative AI</span></p>
+        <div class="skill-box blue">
+          <div class="skill-number">02</div>
+          <div class="skill-icon">✦</div>
+          <h3 data-i18n="skills.ml">
+            Machine Learning &amp; AI
+          </h3>
+          <div class="skill-list">
+            <span>Deep Learning</span>
+            <span>Deep Reinforcement Learning</span>
+            <span>Graph Neural Networks</span>
+            <span>NLP</span>
+            <span>Computer Vision</span>
+            <span>Generative AI</span>
+            <span>PyTorch</span>
+            <span>PyTorch Geometric</span>
+            <span>TensorFlow</span>
+            <span>scikit-learn</span>
+          </div>
         </div>
-      </article>
 
-      <article class="leg" id="x-esprim">
-        <div class="badge"><div class="orb"><img src="assets/world/esprim-logo.webp" alt="ESPRIM logo"></div><time data-i18n="date.esprim">JUL 2026 — AUG 2026</time></div>
-        <div>
-          <h3 class="org">ESPRIM <small>/ I5-Assist</small></h3>
-          <p class="role" data-i18n="experience.esprim.role">Data Science Intern</p>
-          <p class="mission" data-i18n="experience.esprim.description">Learning Analytics &amp; Competency Assessment</p>
-          <ol class="did">
-            <li data-i18n="experience.esprim.bullet1">Developed an NLP pipeline using text classification and weak supervision to assess student competencies from AI interaction logs.</li>
-            <li data-i18n="experience.esprim.bullet2">Built an interactive dashboard for competency assessment, evidence-based scoring, student profiling, and learning progression analysis.</li>
-          </ol>
-          <p class="tags"><strong data-i18n="aex.builtWith">Built with</strong><span>Python</span><span>NLP</span><span>Machine Learning</span><span>scikit-learn</span><span>Streamlit</span></p>
-          <div class="fan"><figure class="shot" data-zoom="assets/world/esprim-1.webp"><img src="assets/world/esprim-1.webp" alt="Learning Analytics dashboard screenshot 1" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/esprim-2.webp"><img src="assets/world/esprim-2.webp" alt="Learning Analytics dashboard screenshot 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/esprim-3.webp"><img src="assets/world/esprim-3.webp" alt="Learning Analytics dashboard screenshot 3" loading="lazy"></figure></div>
+        <div class="skill-box sky">
+          <div class="skill-number">03</div>
+          <div class="skill-icon">◇</div>
+          <h3 data-i18n="skills.llm">
+            LLMs &amp; Agents
+          </h3>
+          <div class="skill-list">
+            <span>LangGraph</span>
+            <span>MCP</span>
+            <span>Ollama</span>
+            <span>Text-to-SQL</span>
+            <span>LLM Evaluation</span>
+          </div>
         </div>
-      </article>
 
-      <article class="leg early" id="x-gct" style="padding-bottom:20px">
-        <div class="badge"><div class="orb"><img src="assets/world/gct-logo.webp" alt="GCT logo"></div><time data-i18n="aex.gct.date">JUL 2025 — AUG 2025</time></div>
-        <div>
-          <p class="label" style="margin-bottom:8px" data-i18n="aex.started">Where it started</p>
-          <h3 class="org">GCT Gafsa</h3>
-          <p class="role" data-i18n="aex.gct.role">Introductory Internship</p>
-          <p data-i18n="aex.gct.desc">IT support, exploration of network infrastructure, and participation in the development of an e-commerce platform with PrestaShop.</p>
+        <div class="skill-box purple-blue">
+          <div class="skill-number">04</div>
+          <div class="skill-icon">◈</div>
+          <h3 data-i18n="skills.optim">
+            Optimization
+          </h3>
+          <div class="skill-list">
+            <span>OR-Tools</span>
+            <span>Vehicle Routing (VRPTW)</span>
+            <span>Project Scheduling (RCPSP)</span>
+          </div>
         </div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<section class="map" id="map">
-  <div class="wrap">
-    <div class="maphead chap" data-num="II"><div><p class="label" data-i18n="aex.ch2">Chapter II · The world map</p><h2 data-i18n="aex.mapTitle">Seven territories</h2></div><p data-i18n="aex.mapText">Each island is one project. Visit them in order, or fly straight to the one you want.</p></div>
-    <div class="isles" id="isles"><a class="isle" href="#t-scilit"><div class="orb" style="background-image:url(assets/world/t-scilit.webp)"></div><b>SciLit</b><small>01 · The Archive of Knowledge</small></a><a class="isle" href="#t-querypilot"><div class="orb" style="background-image:url(assets/world/t-querypilot.webp)"></div><b>QueryPilot</b><small>02 · The Intelligence Core</small></a><a class="isle" href="#t-dentia"><div class="orb" style="background-image:url(assets/world/t-dentia.webp)"></div><b>DentIA</b><small>03 · The Care Station</small></a><a class="isle" href="#t-mimo"><div class="orb" style="background-image:url(assets/world/t-mimo.webp)"></div><b>MIMO</b><small>04 · The Companion Lab</small></a><a class="isle" href="#t-fraud"><div class="orb" style="background-image:url(assets/world/t-fraud.webp)"></div><b>FraudExAI</b><small>05 · The Detection Observatory</small></a><a class="isle" href="#t-smartroute"><div class="orb" style="background-image:url(assets/world/t-smartroute.webp)"></div><b>SmartRoute</b><small>06 · The Navigation Hub</small></a><a class="isle" href="#t-artisan"><div class="orb" style="background-image:url(assets/world/t-artisan.webp)"></div><b>ArtisanConnect</b><small>07 · The Creative Marketplace</small></a></div>
-  </div>
-</section>
+        <div class="skill-box soft-pink">
+          <div class="skill-number">05</div>
+          <div class="skill-icon">▣</div>
+          <h3 data-i18n="skills.webdev">
+            Web &amp; Backend
+          </h3>
+          <div class="skill-list">
+            <span>FastAPI</span>
+            <span>REST APIs</span>
+            <span>React</span>
+            <span>Angular</span>
+            <span>Symfony</span>
+            <span>JavaFX</span>
+            <span>HTML / CSS</span>
+          </div>
+        </div>
 
-<main id="territories"><section class="terr pano" id="t-scilit" data-where="The Archive of Knowledge"><div class="art" style="background-image:url(assets/world/t-scilit.webp)" role="img" aria-label="The Archive of Knowledge"></div><div class="wrap"><div class="head"><p class="num">Territory 01 — The Archive of Knowledge</p><h2 class="title">SciLit</h2><p class="sub">Verified literature-review assistant</p></div><div class="cols"><div class="story"><p class="problem">The problem: AI that invents its sources</p><p>LLMs write fluent literature reviews, but invent references and credit ideas to the wrong paper.</p><p>SciLit finds the right papers, reads them, plans the review, then writes it. Every sentence is then checked against the exact passage it cites: if the source doesn't support it, it's removed.</p><p style="margin-top:22px"><a class="btn go" href="https://github.com/AyaTlijani/SciLit" target="_blank" rel="noopener">See the code ↗</a></p></div><div><figure class="shot" data-zoom="assets/world/scilit-1.webp"><img src="assets/world/scilit-1.webp" alt="SciLit" loading="lazy"></figure></div></div><div class="strip"><figure class="shot" data-zoom="assets/world/scilit-2.webp"><img src="assets/world/scilit-2.webp" alt="SciLit 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/scilit-3.webp"><img src="assets/world/scilit-3.webp" alt="SciLit 3" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/scilit-4.webp"><img src="assets/world/scilit-4.webp" alt="SciLit 4" loading="lazy"></figure></div><div class="score"><div><b>0 / 1,202</b><span>fabricated citations across the test</span></div><div><b>43% → 90%</b><span>sentences supported by their source (single prompt → 3-stage pipeline)</span></div><div><b>0.35 → 0.52</b><span>Arabic Recall@10 with multilingual rewriting</span></div><div><b>0.855</b><span>SciBERT macro-F1 (citation intent), on par with published results</span></div></div><div class="howh"><h3>How it works</h3><p>Follow one request through the system · the dashed stop is the check.</p></div>
-    <div class="route" data-id="scilit" style="--n:9;grid-template-columns:repeat(9,minmax(0,1fr))"><span class="flowline" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span><span class="token" aria-hidden="true"></span><button type="button" class="stop" data-i="0"><i></i><b>Question</b></button><button type="button" class="stop" data-i="1"><i></i><b>Rewriting</b></button><button type="button" class="stop" data-i="2"><i></i><b>Hybrid search</b></button><button type="button" class="stop" data-i="3"><i></i><b>Reranking</b></button><button type="button" class="stop" data-i="4"><i></i><b>Reading</b></button><button type="button" class="stop" data-i="5"><i></i><b>Plan</b></button><button type="button" class="stop" data-i="6"><i></i><b>Writing</b></button><button type="button" class="stop chk" data-i="7"><i></i><b>Fact-check</b></button><button type="button" class="stop" data-i="8"><i></i><b>Review</b></button></div>
-    <div class="stepcard" aria-live="polite"></div><div class="lessons"><div><h4>What I learned</h4><ul><li>Read, plan, then write beats one big prompt: 43% → 90% supported sentences.</li><li>An LLM judge isn't always reliable: I dropped it after measuring weak agreement (κ = 0.39).</li></ul></div><div class="lim"><h4>Limits, honestly</h4><ul><li>The Arabic and Tunisian test questions were translated with an LLM, which the project states.</li><li>In English, the hybrid-search gain is not statistically significant.</li></ul></div></div><p class="built"><strong>Built with</strong><span><b>BM25 + BGE-M3</b> hybrid search</span><span><b>bge-reranker-v2-m3</b> reranking</span><span><b>Qwen2.5-7B · Ollama</b> local LLM</span><span><b>MiniCheck-7B</b> sentence-level checking</span><span><b>SciBERT</b> fine-tuned classifier</span><span><b>FastAPI · SQLite</b> app</span><span><b>pytest</b> 37 automated tests</span></p></div></section><section class="terr split flip" id="t-querypilot" data-where="The Intelligence Core"><div class="wrap"><div class="top"><div><p class="num">Territory 02 — The Intelligence Core</p><h2 class="title">QueryPilot</h2><p class="sub">Self-correcting Text-to-SQL agent</p><div style="margin-top:28px"><div class="story"><p class="problem">The problem: AI that writes wrong SQL</p><p>Ask a database a question without knowing SQL. The danger: a wrong query, or one that changes the data.</p><p>QueryPilot writes the query, runs it in a sandbox to check it, and fixes it on its own when it fails.</p><p style="margin-top:22px"><a class="btn go" href="https://github.com/AyaTlijani/querypilot" target="_blank" rel="noopener">See the code ↗</a></p></div></div></div><div class="art" style="background-image:url(assets/world/t-querypilot.webp)" role="img" aria-label="The Intelligence Core"></div></div><div class="wide"><figure class="shot" data-zoom="assets/world/querypilot-1.webp"><img src="assets/world/querypilot-1.webp" alt="QueryPilot" loading="lazy"></figure></div><div class="strip"><figure class="shot" data-zoom="assets/world/querypilot-2.webp"><img src="assets/world/querypilot-2.webp" alt="QueryPilot 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/querypilot-3.webp"><img src="assets/world/querypilot-3.webp" alt="QueryPilot 3" loading="lazy"></figure></div><div class="score"><div><b>62% → 70%</b><span>execution accuracy on the BIRD Mini-Dev benchmark (Gemini)</span></div><div><b>6</b><span>security layers: the database is never changed</span></div><div><b>3</b><span>repairs max per question</span></div></div><div class="howh"><h3>How it works</h3><p>Follow one request through the system · the dashed stop is the check.</p></div>
-    <div class="route" data-id="querypilot" style="--n:8;grid-template-columns:repeat(8,minmax(0,1fr))"><span class="flowline" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span><span class="token" aria-hidden="true"></span><button type="button" class="stop" data-i="0"><i></i><b>Question</b></button><button type="button" class="stop" data-i="1"><i></i><b>Context</b></button><button type="button" class="stop" data-i="2"><i></i><b>SQL draft</b></button><button type="button" class="stop" data-i="3"><i></i><b>Guardrail</b></button><button type="button" class="stop" data-i="4"><i></i><b>Execution</b></button><button type="button" class="stop chk" data-i="5"><i></i><b>Check</b></button><button type="button" class="stop" data-i="6"><i></i><b>Repair</b></button><button type="button" class="stop" data-i="7"><i></i><b>Answer</b></button></div>
-    <div class="stepcard" aria-live="polite"></div><div class="lessons"><div><h4>What I learned</h4><ul><li>The gain came from context (the database's real values), not a bigger model.</li><li>Checking by executing catches errors and empty results.</li></ul></div><div class="lim"><h4>Limits, honestly</h4><ul><li>A query that runs but answers another question isn't caught: a verifier would be the next step.</li><li>Evaluated on 100 BIRD Mini-Dev questions.</li></ul></div></div><p class="built"><strong>Built with</strong><span><b>LangGraph</b> agent loop</span><span><b>Gemini · Mistral</b> LLMs</span><span><b>sqlglot</b> SQL parsing</span><span><b>SQLite</b> read-only sandbox</span><span><b>FastAPI</b> live streamed steps</span><span><b>MCP</b> tools shared with other AIs</span><span><b>Docker</b> deployment</span></p></div></section><section class="terr split" id="t-dentia" data-where="The Care Station"><div class="wrap"><div class="top"><div><p class="num">Territory 03 — The Care Station</p><h2 class="title">DentIA</h2><p class="sub">Decision support for dental clinics (team project)</p><div style="margin-top:28px"><div class="story"><p class="problem">The problem: AI that answers without proof</p><p>Team project of 6: a web platform for dental clinics, with patient, secretary and dentist spaces.</p><p>This case study focuses on the RAG clinical assistant and the n8n automations. Everything runs locally: no patient data leaves the clinic.</p><p style="margin-top:22px"><a class="btn go" href="https://github.com/Baal-B/dentiaMVP" target="_blank" rel="noopener">See the code ↗</a></p></div></div></div><div class="art" style="background-image:url(assets/world/t-dentia.webp)" role="img" aria-label="The Care Station"></div></div><div class="wide"><div class="vid"><video src="assets/dentia-demo.mp4" muted="" loop="" playsinline="" controls="" preload="none" poster="assets/world/dentia-1.webp" aria-label="DentIA demo"></video></div></div><div class="strip"><figure class="shot" data-zoom="assets/world/dentia-1.webp"><img src="assets/world/dentia-1.webp" alt="DentIA 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/dentia-2.webp"><img src="assets/world/dentia-2.webp" alt="DentIA 3" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/dentia-3.webp"><img src="assets/world/dentia-3.webp" alt="DentIA 4" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/dentia-4.webp"><img src="assets/world/dentia-4.webp" alt="DentIA 5" loading="lazy"></figure></div><div class="score"><div><b>22 + 4,538</b><span>clinical guidelines and research abstracts</span></div><div><b>13,612</b><span>indexed passages</span></div><div><b>3</b><span>spaces: patient, secretary, dentist</span></div></div><div class="howh"><h3>How it works</h3><p>Follow one request through the system · the dashed stop is the check.</p></div>
-    <div class="route" data-id="dentia" style="--n:7;grid-template-columns:repeat(7,minmax(0,1fr))"><span class="flowline" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span><span class="token" aria-hidden="true"></span><button type="button" class="stop" data-i="0"><i></i><b>Question</b></button><button type="button" class="stop" data-i="1"><i></i><b>Translation</b></button><button type="button" class="stop" data-i="2"><i></i><b>Search</b></button><button type="button" class="stop chk" data-i="3"><i></i><b>Thresholds</b></button><button type="button" class="stop" data-i="4"><i></i><b>Generation</b></button><button type="button" class="stop" data-i="5"><i></i><b>Control</b></button><button type="button" class="stop" data-i="6"><i></i><b>Answer</b></button></div>
-    <div class="stepcard" aria-live="polite"></div><div class="lessons"><div><h4>What I learned</h4><ul><li>Answering “insufficient evidence” beats a made-up answer.</li><li>The code, not the model, has the last word on sources.</li></ul></div><div class="lim"><h4>Limits, honestly</h4><ul><li>Test questions were written from the corpus; a review by a dentist is still to do.</li><li>A support tool: never an automatic diagnosis.</li></ul></div></div><p class="built"><strong>Built with</strong><span><b>React 19 + Vite</b> interface</span><span><b>FastAPI</b> backend</span><span><b>Supabase</b> PostgreSQL, auth, row-level security</span><span><b>Chroma + bge-m3</b> vector store</span><span><b>Qwen2.5 3B · Ollama</b> local LLM</span><span><b>n8n</b> confirmations, day-before reminders, knowledge-base updates</span></p></div></section><section class="terr pano" id="t-mimo" data-where="The Companion Lab"><div class="art" style="background-image:url(assets/world/t-mimo.webp)" role="img" aria-label="The Companion Lab"></div><div class="wrap"><div class="head"><p class="num">Territory 04 — The Companion Lab</p><h2 class="title">MIMO</h2><p class="sub">Voice-controlled desktop companion</p></div><div class="cols"><div class="story"><p class="problem">The problem: AI that sends everything to the cloud</p><p>A desktop companion you talk to, with an animated character in a lofi room.</p><p>Everything runs locally: voice, model and tools stay on the computer. And it can never touch the user's files.</p><p style="margin-top:22px"><a class="btn go" href="https://github.com/AyaTlijani/MIMO" target="_blank" rel="noopener">See the code ↗</a></p></div><div><div class="vid"><video src="assets/mimo-demo.mp4" muted="" loop="" playsinline="" controls="" preload="none" poster="assets/world/mimo-1.webp" aria-label="MIMO demo"></video></div></div></div><div class="strip"><figure class="shot" data-zoom="assets/world/mimo-1.webp"><img src="assets/world/mimo-1.webp" alt="MIMO 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/mimo-2.webp"><img src="assets/world/mimo-2.webp" alt="MIMO 3" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/mimo-3.webp"><img src="assets/world/mimo-3.webp" alt="MIMO 4" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/mimo-4.webp"><img src="assets/world/mimo-4.webp" alt="MIMO 5" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/mimo-5.webp"><img src="assets/world/mimo-5.webp" alt="MIMO 6" loading="lazy"></figure></div><div class="score"><div><b>0</b><span>access to the user's files</span></div><div><b>12</b><span>animated character moods</span></div><div><b>71</b><span>automated tests</span></div></div><div class="howh"><h3>How it works</h3><p>Follow one request through the system · the dashed stop is the check.</p></div>
-    <div class="route" data-id="mimo" style="--n:6;grid-template-columns:repeat(6,minmax(0,1fr))"><span class="flowline" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span><span class="token" aria-hidden="true"></span><button type="button" class="stop" data-i="0"><i></i><b>“Hey MIMO”</b></button><button type="button" class="stop" data-i="1"><i></i><b>Listening</b></button><button type="button" class="stop" data-i="2"><i></i><b>Thinking</b></button><button type="button" class="stop chk" data-i="3"><i></i><b>Guardrail</b></button><button type="button" class="stop" data-i="4"><i></i><b>Action</b></button><button type="button" class="stop" data-i="5"><i></i><b>Answer</b></button></div>
-    <div class="stepcard" aria-live="polite"></div><div class="lessons"><div><h4>What I learned</h4><ul><li>An agent is safer when it can only do what it needs.</li><li>A personal project can be crafted like a product: character, animation, tests.</li></ul></div><div class="lim"><h4>Limits, honestly</h4><ul><li>A small local model is less capable than a cloud model: that's the price of privacy.</li></ul></div></div><p class="built"><strong>Built with</strong><span><b>Electron · React · TypeScript</b> desktop app</span><span><b>Python · FastAPI</b> engine</span><span><b>faster-whisper</b> speech recognition</span><span><b>Piper</b> speech synthesis</span><span><b>Ollama</b> LLM with tool calling</span></p></div></section><section class="terr split flip" id="t-fraud" data-where="The Detection Observatory"><div class="wrap"><div class="top"><div><p class="num">Territory 05 — The Detection Observatory</p><h2 class="title">FraudExAI</h2><p class="sub">Real-time credit card fraud detection</p><div style="margin-top:28px"><div class="story"><p class="problem">The problem: fraud hidden in the crowd</p><p>Only 0.17% of transactions are fraud: a model that always says “no fraud” already gets 99.8% accuracy, and is useless.</p><p>FraudExAI combines 4 models to catch fraud without blocking real customers, and explains every decision.</p><p style="margin-top:22px"><a class="btn go" href="https://github.com/AyaTlijani/Fraudexai" target="_blank" rel="noopener">See the code ↗</a></p></div></div></div><div class="art" style="background-image:url(assets/world/t-fraud.webp)" role="img" aria-label="The Detection Observatory"></div></div><div class="score"><div><b>0.67</b><span>F1 of the best model (Transformer)</span></div><div><b>87%</b><span>of frauds caught (85 of 98)</span></div><div><b>70</b><span>false alarms out of 57,000 transactions</span></div></div><div class="howh"><h3>How it works</h3><p>Follow one request through the system · the dashed stop is the check.</p></div>
-    <div class="route" data-id="fraud" style="--n:7;grid-template-columns:repeat(7,minmax(0,1fr))"><span class="flowline" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span><span class="token" aria-hidden="true"></span><button type="button" class="stop" data-i="0"><i></i><b>Transaction</b></button><button type="button" class="stop" data-i="1"><i></i><b>Preprocessing</b></button><button type="button" class="stop" data-i="2"><i></i><b>4 models</b></button><button type="button" class="stop" data-i="3"><i></i><b>Ensemble</b></button><button type="button" class="stop chk" data-i="4"><i></i><b>Threshold</b></button><button type="button" class="stop" data-i="5"><i></i><b>SHAP</b></button><button type="button" class="stop" data-i="6"><i></i><b>Dashboard</b></button></div>
-    <div class="stepcard" aria-live="polite"></div><div class="lessons"><div><h4>What I learned</h4><ul><li>On imbalanced data, accuracy lies: precision, recall and F1 tell the truth.</li><li>Applying SMOTE to the training set only keeps the test realistic.</li></ul></div><div class="lim"><h4>Limits, honestly</h4><ul><li>The ensemble catches one more fraud than the Transformer alone, but with 15 more false alarms.</li><li>Public Kaggle dataset with anonymised features.</li></ul></div></div><p class="built"><strong>Built with</strong><span><b>PyTorch</b> Transformer, attention, autoencoder</span><span><b>scikit-learn</b> logistic regression, metrics</span><span><b>SMOTE</b> rebalancing (training set only)</span><span><b>SHAP</b> explanations</span><span><b>FastAPI · WebSocket</b> live scoring</span><span><b>Angular</b> dashboard</span></p></div></section><section class="terr split" id="t-smartroute" data-where="The Navigation Hub"><div class="wrap"><div class="top"><div><p class="num">Territory 06 — The Navigation Hub</p><h2 class="title">SmartRoute</h2><p class="sub">Delivery management platform</p><div style="margin-top:28px"><div class="story"><p class="problem">The problem: routes planned by hand</p><p>For delivery companies in Tunisia: import orders, assign drivers and optimise routes automatically.</p><p>A complete app, with an admin space and a driver space.</p><p style="margin-top:22px"><a class="btn go" href="https://github.com/AyaTlijani/SmartRoute" target="_blank" rel="noopener">See the code ↗</a></p></div></div></div><div class="art" style="background-image:url(assets/world/t-smartroute.webp)" role="img" aria-label="The Navigation Hub"></div></div><div class="wide"><figure class="shot" data-zoom="assets/world/smartroute-1.webp"><img src="assets/world/smartroute-1.webp" alt="SmartRoute" loading="lazy"></figure></div><div class="strip"><figure class="shot" data-zoom="assets/world/smartroute-2.webp"><img src="assets/world/smartroute-2.webp" alt="SmartRoute 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/smartroute-3.webp"><img src="assets/world/smartroute-3.webp" alt="SmartRoute 3" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/smartroute-4.webp"><img src="assets/world/smartroute-4.webp" alt="SmartRoute 4" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/smartroute-5.webp"><img src="assets/world/smartroute-5.webp" alt="SmartRoute 5" loading="lazy"></figure></div><div class="score"><div><b>VRPTW</b><span>time windows + vehicle capacity</span></div><div><b>2</b><span>spaces: admin and driver</span></div><div><b>Live</b><span>re-planning during the day</span></div></div><div class="howh"><h3>How it works</h3><p>Follow one request through the system · the dashed stop is the check.</p></div>
-    <div class="route" data-id="smartroute" style="--n:7;grid-template-columns:repeat(7,minmax(0,1fr))"><span class="flowline" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span><span class="token" aria-hidden="true"></span><button type="button" class="stop" data-i="0"><i></i><b>Excel import</b></button><button type="button" class="stop chk" data-i="1"><i></i><b>Validation</b></button><button type="button" class="stop" data-i="2"><i></i><b>Assignment</b></button><button type="button" class="stop" data-i="3"><i></i><b>Optimisation</b></button><button type="button" class="stop" data-i="4"><i></i><b>Delivery</b></button><button type="button" class="stop" data-i="5"><i></i><b>Tracking</b></button><button type="button" class="stop" data-i="6"><i></i><b>Cash</b></button></div>
-    <div class="stepcard" aria-live="polite"></div><div class="lessons"><div><h4>What I learned</h4><ul><li>Real constraints (time windows, capacity, zones) matter as much as the algorithm.</li><li>Validating data on the way in prevents wrong routes on the way out.</li></ul></div><div class="lim"><h4>Limits, honestly</h4><ul><li>No measured gain yet versus manual assignment.</li></ul></div></div><p class="built"><strong>Built with</strong><span><b>React</b> interface</span><span><b>FastAPI</b> REST API</span><span><b>OR-Tools</b> route optimisation</span><span><b>SQLite</b> data</span><span><b>End-to-end tests</b> full automated journeys</span></p></div></section><section class="terr split flip" id="t-artisan" data-where="The Creative Marketplace"><div class="wrap"><div class="top"><div><p class="num">Territory 07 — The Creative Marketplace</p><h2 class="title">ArtisanConnect</h2><p class="sub">E-commerce platform for artisans</p><div style="margin-top:28px"><div class="story"><p class="problem">The problem: selling crafts without a shop</p><p>An e-commerce app so artisans can sell their creations.</p><p>Two versions: a desktop app (JavaFX) and a web app (Symfony/PHP).</p></div></div></div><div class="art" style="background-image:url(assets/world/t-artisan.webp)" role="img" aria-label="The Creative Marketplace"></div></div><div class="wide"><figure class="shot" data-zoom="assets/world/artisanconnect-1.webp"><img src="assets/world/artisanconnect-1.webp" alt="ArtisanConnect" loading="lazy"></figure></div><div class="strip"><figure class="shot" data-zoom="assets/world/artisanconnect-2.webp"><img src="assets/world/artisanconnect-2.webp" alt="ArtisanConnect 2" loading="lazy"></figure><figure class="shot" data-zoom="assets/world/artisanconnect-3.webp"><img src="assets/world/artisanconnect-3.webp" alt="ArtisanConnect 3" loading="lazy"></figure></div><div class="score"><div><b>2</b><span>apps: desktop (JavaFX) and web (Symfony)</span></div></div><div class="howh"><h3>How it works</h3><p>Follow one request through the system.</p></div>
-    <div class="route" data-id="artisan" style="--n:4;grid-template-columns:repeat(4,minmax(0,1fr))"><span class="flowline" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span><span class="token" aria-hidden="true"></span><button type="button" class="stop" data-i="0"><i></i><b>Account</b></button><button type="button" class="stop" data-i="1"><i></i><b>Catalogue</b></button><button type="button" class="stop" data-i="2"><i></i><b>Cart</b></button><button type="button" class="stop" data-i="3"><i></i><b>Admin</b></button></div>
-    <div class="stepcard" aria-live="polite"></div><div class="lessons"><div><h4>What I learned</h4><ul><li>Building the same product on two platforms forces a clean split between logic and interface.</li></ul></div><div class="lim"><h4>Limits, honestly</h4><ul><li>Academic project, without real online payment.</li></ul></div></div><p class="built"><strong>Built with</strong><span><b>JavaFX</b> desktop app</span><span><b>Symfony · PHP</b> web app</span><span><b>Java</b> desktop logic</span></p></div></section></main>
+        <div class="skill-box lavender">
+          <div class="skill-number">06</div>
+          <div class="skill-icon">♡</div>
+          <h3 data-i18n="skills.data">
+            Data &amp; Tools
+          </h3>
+          <div class="skill-list">
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>SQLite</span>
+            <span>Streamlit</span>
+            <span>Power BI</span>
+            <span>Databricks</span>
+            <span>Jupyter</span>
+            <span>Git</span>
+            <span>Docker</span>
+            <span>pytest</span>
+          </div>
+        </div>
 
-<section class="kit" id="skills">
-  <div class="wrap">
-    <div class="sech chap" data-num="III"><div><p class="label" data-i18n="aex.ch3">Chapter III · The explorer's kit</p><h2 data-i18n="skills.title">My little toolbox.</h2></div><p class="hint" data-i18n="aex.hover">Skills with a dot were used in a territory: hover to see where.</p></div>
-    <div class="kitg"><div><h3><b>01</b><span data-i18n="skills.languages">Languages</span></h3><div class="chips"><span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span><span>PHP</span><span>C</span><span>C#</span></div></div><div><h3><b>02</b><span data-i18n="skills.ml">Machine Learning &amp; AI</span></h3><div class="chips"><span>Deep Learning</span><span>Deep Reinforcement Learning</span><span>Graph Neural Networks</span><span>NLP</span><span>Computer Vision</span><span>Generative AI</span><span>PyTorch</span><span>PyTorch Geometric</span><span>TensorFlow</span><span>scikit-learn</span></div></div><div><h3><b>03</b><span data-i18n="skills.llm">LLMs &amp; Agents</span></h3><div class="chips"><span>LangGraph</span><span>MCP</span><span>Ollama</span><span>Text-to-SQL</span><span>LLM Evaluation</span></div></div><div><h3><b>04</b><span data-i18n="skills.optim">Optimization</span></h3><div class="chips"><span>OR-Tools</span><span>Vehicle Routing (VRPTW)</span><span>Project Scheduling (RCPSP)</span></div></div><div><h3><b>05</b><span data-i18n="skills.webdev">Web &amp; Backend</span></h3><div class="chips"><span>FastAPI</span><span>REST APIs</span><span>React</span><span>Angular</span><span>Symfony</span><span>JavaFX</span><span>HTML / CSS</span></div></div><div><h3><b>06</b><span data-i18n="skills.data">Data &amp; Tools</span></h3><div class="chips"><span>Pandas</span><span>NumPy</span><span>SQLite</span><span>Streamlit</span><span>Power BI</span><span>Databricks</span><span>Jupyter</span><span>Git</span><span>Docker</span><span>pytest</span></div></div></div>
-  </div>
-</section>
-
-<section class="train" id="education">
-  <div class="wrap">
-    <div class="sech chap" data-num="IV"><div><p class="label" data-i18n="aex.ch4">Chapter IV · Training grounds</p><h2 data-i18n="education.title">Learning log.</h2></div></div>
-    <ol class="road">
-      <li><time>2021 — 2024</time><h3>IPEIM</h3><p data-i18n="education.ipeim">Preparatory Institute for Engineering Studies of Monastir.</p></li>
-      <li class="now"><time>2024 — <span data-i18n="education.present">PRESENT</span></time><h3>ESPRIM <small>/ Monastir</small></h3><p data-i18n="education.esprim">Engineering Degree in Computer Science — Data Science &amp; Artificial Intelligence.</p></li>
-      <li><time data-i18n="education.certification">CERTIFICATION</time><h3>NVIDIA Deep Learning Institute</h3><p data-i18n="education.deepLearning">Deep Learning Fundamentals.</p></li>
-    </ol>
-    <div class="tongues"><span class="k" data-i18n="education.languages">LANGUAGES</span><span><b data-i18n="education.arabic">Arabic</b> <em data-i18n="education.native">Native</em></span><span><b data-i18n="education.english">English</b> <em>C1</em></span><span><b data-i18n="education.french">French</b> <em>B2</em></span><span><b data-i18n="education.spanish">Spanish</b> <em data-i18n="education.basic">Basic</em></span></div>
-  </div>
-</section>
-
-<section class="next" id="contact">
-  <div class="wrap">
-    <p class="label" data-i18n="aex.next">Final destination · What's next?</p>
-    <h2 data-i18n="contact.title">Let's talk.</h2>
-    <div class="nextg">
-      <div>
-        <p class="lead" data-i18n="contact.description">Open to conversations around data science, AI, software development and research opportunities.</p>
-        <dl class="facts">
-          <div><dt data-i18n="aex.lookingFor">Looking for</dt><dd data-i18n="aex.pfe">End-of-studies internship (PFE) from February 2027</dd></div>
-          <div><dt data-i18n="aex.basedIn">Based in</dt><dd data-i18n="terminal.city">Monastir, Tunisia</dd></div>
-          <div><dt data-i18n="aex.speaks">Languages</dt><dd data-i18n="aex.speaksList">Arabic (native) · English (C1) · French (B2) · Spanish (basic)</dd></div>
-        </dl>
       </div>
-      <div class="reach">
-        <p class="k" data-i18n="aex.write">Write to me</p>
-        <a class="mail" href="mailto:AYA.TLIJANI@esprim.tn">AYA.TLIJANI@esprim.tn <span>↗</span></a>
-        <p class="k" data-i18n="aex.find">Find me</p>
-        <ul class="elsewhere">
-          <li><a href="https://www.linkedin.com/in/aya-tlijani-19489a317/" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.linkedin">LINKEDIN</span><b>in/aya-tlijani</b></a></li>
-          <li><a href="https://github.com/AyaTlijani" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.github">GITHUB</span><b>AyaTlijani</b></a></li>
-          <li><a href="tel:+21627392119"><span data-i18n="contact.phone">PHONE</span><b>+216 27 392 119</b></a></li>
-        </ul>
-        <p class="k" data-i18n="aex.cvs">Download a CV</p>
-        <div class="cvrow">
-          <a href="assets/Aya_Tlijani_CV_EN.pdf" download data-i18n="contact.englishCV">English CV ↓</a>
-          <a href="assets/Aya_Tlijani_CV_FR.pdf" download data-i18n="contact.frenchCV">French CV ↓</a>
-        </div>
+
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+
+    <section id="education" class="section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">
+          05 /
+          <span data-i18n="sections.education">
+            EDUCATION
+          </span>
+        </p>
+
+        <h2 data-i18n="education.title">
+          Learning log.
+        </h2>
+
       </div>
-    </div>
-  </div>
-  <p class="idea" data-i18n="aex.idea">Every great idea starts somewhere.</p>
-  <div class="finale" role="img" aria-label="The explorer and her bunny watching The Observatory, its door lit"></div>
-</section>
+
+      <div class="education-grid">
+
+        <div class="education-card lavender">
+
+          <span>
+            2024 —
+            <span data-i18n="education.present">
+              PRESENT
+            </span>
+          </span>
+
+          <h3>
+            ESPRIM / Monastir
+          </h3>
+
+          <p data-i18n="education.esprim">
+            Engineering Degree in Computer Science —
+            Data Science & Artificial Intelligence.
+          </p>
+
+        </div>
+
+        <div class="education-card blue">
+
+          <span>
+            2021 — 2024
+          </span>
+
+          <h3>
+            IPEIM
+          </h3>
+
+          <p data-i18n="education.ipeim">
+            Preparatory Institute for Engineering Studies
+            of Monastir.
+          </p>
+
+        </div>
+
+        <div class="education-card sky">
+
+          <span data-i18n="education.certification">
+            CERTIFICATION
+          </span>
+
+          <h3>
+            NVIDIA Deep Learning Institute
+          </h3>
+
+          <p data-i18n="education.deepLearning">
+            Deep Learning Fundamentals.
+          </p>
+
+        </div>
+
+        <div class="education-card purple-blue">
+
+          <span data-i18n="education.languages">
+            LANGUAGES
+          </span>
+
+          <p>
+            <b data-i18n="education.arabic">
+              Arabic
+            </b>
+            —
+            <span data-i18n="education.native">
+              Native
+            </span>
+          </p>
+
+          <p>
+            <b data-i18n="education.english">
+              English
+            </b>
+            — C1
+          </p>
+
+          <p>
+            <b data-i18n="education.french">
+              French
+            </b>
+            — B2
+          </p>
+
+          <p>
+            <b data-i18n="education.spanish">
+              Spanish
+            </b>
+            —
+            <span data-i18n="education.basic">
+              Basic
+            </span>
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact" class="section contact">
+
+      <div class="retro-window contact-window">
+
+        <div class="window-header purple-header">
+
+          <div class="window-controls">
+            <button>_</button>
+            <button>□</button>
+            <button>×</button>
+          </div>
+
+          <span>new_message.msg</span>
+
+        </div>
+
+        <div class="contact-content">
+
+          <p class="eyebrow">
+            06 /
+            <span data-i18n="sections.contact">
+              CONTACT
+            </span>
+          </p>
+
+          <h2 data-i18n="contact.title">
+            Let's talk.
+          </h2>
+
+          <p data-i18n="contact.description">
+            Open to conversations around data science, AI,
+            software development and research opportunities.
+          </p>
+
+          <div class="contact-links">
+
+            <a href="mailto:AYA.TLIJANI@esprim.tn">
+
+              <span data-i18n="contact.email">
+                EMAIL
+              </span>
+
+              AYA.TLIJANI@esprim.tn
+
+            </a>
+
+            <a href="tel:+21627392119">
+
+              <span data-i18n="contact.phone">
+                PHONE
+              </span>
+
+              +216 27 392 119
+
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/aya-tlijani-19489a317/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <span data-i18n="contact.linkedin">
+                LINKEDIN
+              </span>
+
+              <span data-i18n="contact.visit">
+                visit profile ↗
+              </span>
+
+            </a>
+
+            <a
+              href="https://github.com/AyaTlijani"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <span data-i18n="contact.github">
+                GITHUB
+              </span>
+
+              <span data-i18n="contact.visit">
+                visit profile ↗
+              </span>
+
+            </a>
+
+          </div>
+
+          <div class="cv-buttons">
+
+            <a
+              href="assets/Aya_Tlijani_CV_EN.pdf"
+              class="button primary"
+              download
+              data-i18n="contact.englishCV"
+            >
+              English CV ↓
+            </a>
+
+            <a
+              href="assets/Aya_Tlijani_CV_FR.pdf"
+              class="button secondary"
+              download
+              data-i18n="contact.frenchCV"
+            >
+              French CV ↓
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= MINI GAME ================= -->
 
 <section class="arcade" id="arcade">
-  <div class="wrap">
+
   <div class="arcade-window">
-    <div class="arcade-header"><span>AYA'S LITTLE ARCADE.exe</span><span class="dots"><i></i><i></i><i></i></span></div>
-    <div class="arcade-intro">
-      <div><p class="label" data-i18n="game.bonus">BONUS AREA</p><h2 data-i18n="game.title">You've reached<br>the end of the internet.</h2><p data-i18n="game.description">So... here's a tiny game instead.</p></div>
-      <div class="hearts">♥ ♥ ♥</div>
-    </div>
-    <div class="game-wrapper">
-      <canvas id="game" width="720" height="320" aria-label="Pixel bunny mini game" data-i18n-aria="game.pixelBunny"></canvas>
-      <div class="game-message" id="game-message">
-        <div class="game-title">✦ PIXEL BUNNY ✦</div>
-        <p data-i18n="game.instructions">Collect the stars.<br>Don't fall.</p>
-        <button id="start-game" data-i18n="game.start">START GAME</button>
-        <small data-i18n="game.controls">← → / A D to move · SPACE to jump</small>
+
+    <div class="arcade-header">
+
+      <div class="window-controls">
+        <button>_</button>
+        <button>□</button>
+        <button>×</button>
       </div>
+
+      <span>AYA'S LITTLE ARCADE.exe</span>
+
     </div>
-    <div class="game-controls" aria-label="Game controls"><button type="button" id="game-left" aria-label="Move left">←</button><button type="button" id="game-jump" aria-label="Jump">JUMP</button><button type="button" id="game-right" aria-label="Move right">→</button></div>
-    <div class="arcade-footer"><span>✦ ✧ ✦ ✧ ✦</span><span data-i18n="game.pressSpace">PRESS SPACE</span></div>
+
+    <div class="arcade-intro">
+
+      <div>
+
+        <p
+          class="eyebrow"
+          data-i18n="game.bonus"
+        >
+          BONUS AREA
+        </p>
+
+        <h2 data-i18n="game.title">
+          You've reached<br>
+          the end of the internet.
+        </h2>
+
+        <p data-i18n="game.description">
+          So... here's a tiny game instead.
+        </p>
+
+      </div>
+
+      <div class="hearts">
+        ♥ ♥ ♥
+      </div>
+
+    </div>
+
+    <div class="game-wrapper">
+
+      <canvas
+        id="game"
+        width="720"
+        height="320"
+        aria-label="Pixel bunny mini game"
+        data-i18n-aria="game.pixelBunny"
+      ></canvas>
+
+      <div
+        class="game-message"
+        id="game-message"
+      >
+
+        <div class="game-title">
+          ✦ PIXEL BUNNY ✦
+        </div>
+
+        <p data-i18n="game.instructions">
+          Collect the stars.<br>
+          Don't fall.
+        </p>
+
+        <button
+          id="start-game"
+          data-i18n="game.start"
+        >
+          START GAME
+        </button>
+
+        <small data-i18n="game.controls">
+          ← → / A D to move · SPACE to jump
+        </small>
+
+      </div>
+
+    </div>
+
+    <!-- MOBILE GAME CONTROLS -->
+
+    <div
+      class="game-controls"
+      aria-label="Game controls"
+    >
+
+      <button
+        type="button"
+        id="game-left"
+        aria-label="Move left"
+      >
+        ←
+      </button>
+
+      <button
+        type="button"
+        id="game-jump"
+        aria-label="Jump"
+      >
+        JUMP
+      </button>
+
+      <button
+        type="button"
+        id="game-right"
+        aria-label="Move right"
+      >
+        →
+      </button>
+
+    </div>
+
+    <div class="arcade-footer">
+
+
+      <span>
+        ✦ ✧ ✦ ✧ ✦
+      </span>
+
+      <span data-i18n="game.pressSpace">
+        PRESS SPACE
+      </span>
+
+    </div>
+
   </div>
-  <p style="text-align:center;margin-top:34px"><a class="btn" href="#home" data-i18n="aex.back">Back to The Observatory ↑</a></p>
-  </div>
+
 </section>
 
-<footer class="foot"><span>Aya Tlijani</span><span data-i18n="footer.built">BUILT WITH HTML / CSS / JS</span><span>© 2026</span></footer>
+  </main>
 
-<div class="zoom" id="zoom" role="dialog" aria-label="Screenshot"><img id="zimg" alt=""></div>
 
-<div id="cv-choice" aria-hidden="true">
-  <div id="cv-choice-window" role="dialog" aria-modal="true" aria-labelledby="cv-choice-title">
-    <div class="cv-choice-header"><span data-i18n="cv.window">Choose a CV</span><button type="button" id="cv-choice-close" aria-label="Close CV chooser" data-i18n-aria="cv.close">×</button></div>
-    <div class="cv-choice-body">
-      <p class="label" data-i18n="cv.label">CV / RESUME</p>
-      <h3 id="cv-choice-title" data-i18n="cv.title">Which CV would you like?</h3>
-      <p data-i18n="cv.description">Choose the version you want to download.</p>
-      <div class="cv-choice-options">
-        <a href="assets/Aya_Tlijani_CV_EN.pdf" class="btn go" download data-i18n="contact.englishCV">English CV ↓</a>
-        <a href="assets/Aya_Tlijani_CV_FR.pdf" class="btn" download data-i18n="contact.frenchCV">French CV ↓</a>
+  <!-- ================= CV CHOOSER ================= -->
+
+  <div
+    id="cv-choice"
+    aria-hidden="true"
+  >
+
+    <div
+      id="cv-choice-window"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cv-choice-title"
+    >
+
+      <div class="cv-choice-header">
+
+        <span>
+          <span data-i18n="cv.window">Choose a CV</span>
+        </span>
+
+        <button
+          type="button"
+          id="cv-choice-close"
+          aria-label="Close CV chooser"
+          data-i18n-aria="cv.close"
+        >
+          ×
+        </button>
+
       </div>
+
+      <div class="cv-choice-body">
+
+        <p
+          class="eyebrow"
+          data-i18n="cv.label"
+        >
+          CV / RESUME
+        </p>
+
+        <h3
+          id="cv-choice-title"
+          data-i18n="cv.title"
+        >
+          Which CV would you like?
+        </h3>
+
+        <p data-i18n="cv.description">
+          Choose the version you want to download.
+        </p>
+
+        <div class="cv-choice-options">
+
+          <a
+            href="assets/Aya_Tlijani_CV_EN.pdf"
+            class="button primary"
+            download
+            data-i18n="contact.englishCV"
+          >
+            English CV ↓
+          </a>
+
+          <a
+            href="assets/Aya_Tlijani_CV_FR.pdf"
+            class="button secondary"
+            download
+            data-i18n="contact.frenchCV"
+          >
+            French CV ↓
+          </a>
+
+        </div>
+
+      </div>
+
     </div>
+
   </div>
-</div>
 
-<div id="toast"></div>
 
-<div class="mascot" id="mascot" aria-live="polite">
-  <div class="mascot-bubble" id="mascot-bubble"></div>
-  <button type="button" class="mascot-close" id="mascot-close" aria-label="Hide">×</button>
-  <button type="button" class="mascot-body" id="mascot-body" aria-label="Say hi to mini Aya"><img src="assets/aya-pixel.png" alt="Pixel art of Aya" width="66" height="92"></button>
-</div>
+  <footer>
 
-<script src="js/language.js?v=202612070410"></script>
-<script src="js/casestudy.js?v=202612070410"></script>
-<script src="js/game.js?v=202612070410"></script>
-<script src="js/aex.js?v=202612070410"></script>
+    <span>
+      Aya Tlijani
+    </span>
+
+    <span data-i18n="footer.built">
+      BUILT WITH HTML / CSS / JS
+    </span>
+
+    <span>
+      © 2026
+    </span>
+
+  </footer>
+
+  <div id="toast"></div>
+
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top"
+    data-i18n-aria="ui.backToTop"
+  >↑</button>
+
+
+  <div class="mascot" id="mascot" aria-live="polite">
+    <div class="mascot-bubble" id="mascot-bubble"></div>
+    <button type="button" class="mascot-close" id="mascot-close" aria-label="Hide">×</button>
+    <button type="button" class="mascot-body" id="mascot-body" aria-label="Say hi to mini Aya">
+      <img src="assets/aya-pixel.png" alt="Pixel art of Aya" width="66" height="92">
+    </button>
+  </div>
+
+  <script src="js/main.js?v=202612062230"></script>
+  <script src="js/interactions.js?v=202612062230"></script>
+  <script src="js/game.js?v=202612062230"></script>
+  <script src="js/enhancements.js?v=202612062230"></script>
+  <script src="js/language.js?v=202612070600"></script>
+  <script src="js/plates.js?v=202612070600"></script>
+  <script src="js/casestudy.js?v=202612070600"></script>
+
 </body>
 </html>

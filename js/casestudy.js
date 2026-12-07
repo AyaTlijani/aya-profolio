@@ -9,14 +9,14 @@
       open: "CASE STUDY", mission: "Mission", path: "How it works", play: "▶ Run", next: "Next step",
       reset: "↺ Restart", idle: "Press ▶ Run to follow a request through the system.",
       note: "Illustrative run: the examples on the screen are made up, the numbers below are measured.",
-      tools: "Tools used", learn: "What I learned", limit: "Limits, honestly", shots: "Screenshots",
+      arch: "Architecture", archNote: "Numbers match the steps above: click a step to see it in the drawing.", tools: "Tools used", learn: "What I learned", limit: "Limits, honestly", shots: "Screenshots",
       code: "See the code on GitHub ↗", close: "Close", level: "LEVEL"
     },
     fr: {
       open: "ÉTUDE DE CAS", mission: "Mission", path: "Comment ça marche", play: "▶ Lancer", next: "Étape suivante",
       reset: "↺ Recommencer", idle: "Appuyez sur ▶ Lancer pour suivre une requête à travers le système.",
       note: "Parcours illustratif : les exemples à l'écran sont inventés, les chiffres plus bas sont mesurés.",
-      tools: "Outils utilisés", learn: "Ce que j'ai appris", limit: "Limites, honnêtement", shots: "Captures",
+      arch: "Architecture", archNote: "Les numéros correspondent aux étapes ci-dessus : cliquez une étape pour la voir sur le schéma.", tools: "Outils utilisés", learn: "Ce que j'ai appris", limit: "Limites, honnêtement", shots: "Captures",
       code: "Voir le code sur GitHub ↗", close: "Fermer", level: "NIVEAU"
     }
   };
@@ -231,6 +231,8 @@
       const x = t.steps[step];
       screen = `<b>${step + 1}/${t.steps.length}</b> ${esc(x[0])}${lang() === "fr" ? " :" : ":"} ${esc(x[1])}` + (x[2] && t.check ? `<br>${t.check}` : "");
     }
+    const pl = body.querySelector("#cs-plate");
+    if (pl) { pl.classList.toggle("hov", step >= 0); pl.querySelectorAll(".part").forEach((g) => g.classList.toggle("hi", step >= 0 && g.dataset.n === String(step + 1))); }
     body.querySelector("#cs-steps").innerHTML = list;
     body.querySelector("#cs-screen").innerHTML = screen;
   }
@@ -254,6 +256,7 @@
           <div class="cs-ctrl"><button class="cs-btn go" type="button" data-a="play">${u.play}</button><button class="cs-btn" type="button" data-a="next">${u.next}</button><button class="cs-btn" type="button" data-a="reset">${u.reset}</button></div>
         </div>
       </div>
+      ${window.AyaPlates && window.AyaPlates.has(cur.id) ? `<div class="cs-arch"><p class="cs-k">${u.arch}</p><div class="cs-plate" id="cs-plate">${window.AyaPlates.draw(cur.id, t, lang())}</div><p class="cs-note">${u.archNote}</p></div>` : ""}
       <div class="cs-scores">${t.scores.map((s) => `<div class="cs-score"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
       <p class="cs-k">${u.tools}</p>
       <ul class="cs-inv">${t.tools.map((x) => `<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join("")}</ul>
@@ -327,7 +330,7 @@
   }
 
   function buildCards() {
-    if (!section || !section.querySelector(".project-card:not(.cs-new)")) return;
+    if (!section) return;
     const existing = section.querySelectorAll(".project-card:not(.cs-new)");
     const last = existing[existing.length - 1];
     let n = existing.length;
@@ -391,7 +394,6 @@
     if (ov.classList.contains("open") && cur) render();
   }
 
-  window.AyaCS = { P, T, lang, open, esc };
   new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   refresh();
 })();
