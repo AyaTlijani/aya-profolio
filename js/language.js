@@ -494,7 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "English CV ↓",
 
       "contact.frenchCV":
-        "French CV · 2 columns ↓",
+        "French CV ↓",
 
       "contact.frenchCV1":
         "French CV · 1 column ↓",
@@ -1055,7 +1055,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "CV anglais ↓",
 
       "contact.frenchCV":
-        "CV français · 2 colonnes ↓",
+        "CV en français ↓",
 
       "contact.frenchCV1":
         "CV français · 1 colonne ↓",
