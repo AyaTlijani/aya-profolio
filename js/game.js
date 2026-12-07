@@ -381,11 +381,15 @@ function drawStar(star) {
 
   if (x < -20 || x > WIDTH + 20) return;
 
-  ctx.fillStyle = "#fff7c9";
+  const bob = Math.round(Math.sin(performance.now() / 300 + star.x) * 2);
+  ctx.fillStyle = "#c98a12";
+  ctx.fillRect(x + 3, y - 1 + bob, 6, 14);
+  ctx.fillRect(x - 1, y + 3 + bob, 14, 6);
+  ctx.fillStyle = "#ffcf4a";
 
-  ctx.fillRect(x + 4, y, 4, 12);
-  ctx.fillRect(x, y + 4, 12, 4);
-  ctx.fillRect(x + 3, y + 3, 6, 6);
+  ctx.fillRect(x + 4, y + bob, 4, 12);
+  ctx.fillRect(x, y + 4 + bob, 12, 4);
+  ctx.fillRect(x + 3, y + 3 + bob, 6, 6);
 }
 
 
@@ -605,7 +609,10 @@ function drawWorld() {
 
   /* sky */
 
-  ctx.fillStyle = "#b9d8ff";
+  const sky = ctx.createLinearGradient(0, 0, 0, HEIGHT);
+  sky.addColorStop(0, "#e4dafc");
+  sky.addColorStop(1, "#f7f4fd");
+  ctx.fillStyle = sky;
 
   ctx.fillRect(
     0,
@@ -1343,29 +1350,46 @@ function showToast(message) {
    GAME LOOP
 ========================================================= */
 
-function gameLoop() {
+let lastTick = 0, acc = 0, runStart = 0;
+const STEP = 1000 / 60;
+const fr = () => document.documentElement.lang === "fr";
+const fmt = (ms) => (ms / 1000).toFixed(1) + " s";
+function bestTime() { try { return +localStorage.getItem("bunny-best") || 0; } catch (e) { return 0; } }
+
+function gameLoop(now) {
 
   if (!gameRunning) {
     return;
   }
 
-  updateBunny();
+  now = now || performance.now();
+  if (!lastTick) lastTick = now;
+  acc += Math.min(now - lastTick, 250);
+  lastTick = now;
 
-  updateBugs();
+  while (acc >= STEP && gameRunning) {
+    updateBunny();
+    updateBugs();
+    collectStars();
+    checkBugCollisions();
+    updateCheckpoints();
+    updateParticles();
+    checkFinish();
+    updateCamera();
+    acc -= STEP;
+  }
 
-  collectStars();
-
-  checkBugCollisions();
-
-  updateCheckpoints();
-
-  updateParticles();
-
-  checkFinish();
-
-  updateCamera();
+  if (!gameRunning) return;
 
   drawWorld();
+
+  /* timer */
+  const t = fmt(performance.now() - runStart), b = bestTime();
+  ctx.font = "bold 13px monospace";
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(23,21,42,.75)";
+  ctx.fillText((fr() ? "TEMPS " : "TIME ") + t + (b ? (fr() ? "  ·  RECORD " : "  ·  BEST ") + fmt(b) : ""), WIDTH - 12, HEIGHT - 12);
+  ctx.textAlign = "left";
 
   animationFrame =
     requestAnimationFrame(
@@ -1404,6 +1428,8 @@ function startGame() {
   gameWon = false;
 
   gameRunning = true;
+
+  lastTick = 0; acc = 0; runStart = performance.now();
 
   keys.left = false;
   keys.right = false;
@@ -1447,34 +1473,19 @@ function endGame() {
   }
 
 
-  gameMessage.innerHTML = `
-
-    <div class="game-title">
-      GAME OVER ✦
-    </div>
-
-    <p>
-      The bunny used all 3 hearts.
-      <br><br>
-      But don't worry...
-      <br>
-      bugs are temporary.
-      ✦
-    </p>
-
-    <button id="restart-game">
-      TRY AGAIN
-    </button>
-
-    <small>
-      ← → / A D to move · SPACE to jump
-    </small>
-
-  `;
+  gameMessage.innerHTML = fr() ? `
+    <div class="game-title">GAME OVER ✦</div>
+    <p>Le lapin a perdu ses 3 cœurs.<br>Pas de panique : les bugs, ça se corrige ✦</p>
+    <button id="restart-game">REJOUER</button>
+    <small>← → / A D pour bouger · ESPACE pour sauter</small>` : `
+    <div class="game-title">GAME OVER ✦</div>
+    <p>The bunny used all 3 hearts.<br>Don't worry: bugs are temporary ✦</p>
+    <button id="restart-game">TRY AGAIN</button>
+    <small>← → / A D to move · SPACE to jump</small>`;
 
 
   gameMessage.style.display =
-    "flex";
+    "grid";
 
 
   document
@@ -1524,59 +1535,22 @@ function winGame() {
   drawWorld();
 
 
-  gameMessage.innerHTML = `
-
-    <div class="game-title">
-      🎉 CONGRATULATIONS! 🎉
-    </div>
-
-    <p class="win-score">
-      YOU WON!
-      <br>
-      ALL DATA COLLECTED.
-    </p>
-
-    <p class="game-joke">
-      The princess?
-      <br>
-      <strong>
-        404: NOT FOUND.
-      </strong>
-      💀
-
-      <br><br>
-
-      But hey...
-
-      <br>
-
-      <strong>
-        LET'S CONNECT? 🐰
-      </strong>
-    </p>
-
-    <div class="game-win-buttons">
-
-      <button id="connect-game">
-        LET'S CONNECT →
-      </button>
-
-      <button id="restart-game">
-        PLAY AGAIN
-      </button>
-
-    </div>
-
-    <small>
-      Mission complete ✦ bunny survived ✦
-      internet conquered
-    </small>
-
-  `;
+  const took = performance.now() - runStart, prev = bestTime(), rec = !prev || took < prev;
+  if (rec) { try { localStorage.setItem("bunny-best", Math.round(took)); } catch (e) {} }
+  const tline = `${fr() ? "Temps" : "Time"} : ${fmt(took)}${rec ? (fr() ? " · nouveau record ✦" : " · new best ✦") : ` · ${fr() ? "record" : "best"} : ${fmt(prev)}`}`;
+  gameMessage.innerHTML = fr() ? `
+    <div class="game-title">BRAVO ! ✦</div>
+    <p class="win-score">TOUTES LES DONNÉES RÉCUPÉRÉES.<br>${tline}</p>
+    <p class="game-joke">La princesse ? <strong>404 : introuvable.</strong> 💀<br>Mais du coup… <strong>on échange ? 🐰</strong></p>
+    <div class="game-win-buttons"><button id="connect-game">ME CONTACTER →</button><button id="restart-game">REJOUER</button></div>` : `
+    <div class="game-title">YOU WON! ✦</div>
+    <p class="win-score">ALL DATA COLLECTED.<br>${tline}</p>
+    <p class="game-joke">The princess? <strong>404: NOT FOUND.</strong> 💀<br>But hey… <strong>let's connect? 🐰</strong></p>
+    <div class="game-win-buttons"><button id="connect-game">LET'S CONNECT →</button><button id="restart-game">PLAY AGAIN</button></div>`;
 
 
   gameMessage.style.display =
-    "flex";
+    "grid";
 
 
   document

@@ -245,7 +245,7 @@
     const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join("");
     const media = (cur.video ? [`<div><video src="assets/${cur.video}" controls muted playsinline preload="metadata"></video></div>`] : [])
       .concat(cur.img.map((m, k) => `<div><img src="assets/${m}" alt="${esc(t.name)} ${k + 1}" loading="lazy"></div>`));
-    const nextP = P[(i + 1) % P.length];
+    const nextP = P[(i + 1) % P.length], prevP = P[(i - 1 + P.length) % P.length];
     body.innerHTML = `
       <div class="cs-head"><div><h3 id="cs-title">${esc(t.name)}</h3><p class="cs-sub">${esc(t.sub)}</p></div><p class="cs-boss">${esc(t.boss)}</p></div>
       <div class="cs-grid">
@@ -260,9 +260,9 @@
       <div class="cs-scores">${t.scores.map((s) => `<div class="cs-score"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
       <p class="cs-k">${u.tools}</p>
       <ul class="cs-inv">${t.tools.map((x) => `<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join("")}</ul>
-      <div class="cs-lessons"><div><p class="cs-k">${u.learn}</p><ul>${li(t.learn)}</ul></div><div><p class="cs-k">${u.limit}</p><ul>${li(t.limit)}</ul></div></div>
+      <div class="cs-lessons"><div><p class="cs-k">${u.learn}</p><ul>${li(t.learn)}</ul></div></div>
       ${media.length ? `<div class="cs-galbar"><p class="cs-k" style="margin:0">${u.shots}</p><span><button class="cs-btn" type="button" data-a="prev" aria-label="◀">◀</button> <button class="cs-btn" type="button" data-a="fwd" aria-label="▶">▶</button></span></div><div class="cs-gal" id="cs-gal" tabindex="0">${media.join("")}</div>` : ""}
-      <div class="cs-links">${cur.git ? `<a class="cs-btn go" href="${cur.git}" target="_blank" rel="noopener">${u.code}</a>` : ""}<button class="cs-btn" type="button" data-a="go" data-id="${nextP.id}">${T[lang()][nextP.id].name} ▶</button></div>`;
+      <div class="cs-links">${cur.git ? `<a class="cs-btn go" href="${cur.git}" target="_blank" rel="noopener">${u.code}</a>` : ""}<span class="cs-nav"><button class="cs-btn" type="button" data-a="go" data-id="${prevP.id}">◀ ${T[lang()][prevP.id].name}</button><button class="cs-btn" type="button" data-a="go" data-id="${nextP.id}">${T[lang()][nextP.id].name} ▶</button></span></div>`;
     lcd();
   }
 
@@ -273,7 +273,7 @@
     lastFocus = document.activeElement;
     render();
     ov.classList.add("open");
-    ov.scrollTop = 0;
+    ov.scrollTop = 0; body.scrollTop = 0;
     document.body.style.overflow = "hidden";
     ov.querySelector("#cs-close").focus();
   }
@@ -396,4 +396,5 @@
 
   new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   refresh();
+  window.AyaCS = { P, T, UI, lang, open, esc };
 })();
