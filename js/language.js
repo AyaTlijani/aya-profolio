@@ -10,8 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* NAV */
 
-      "h.eyebrow": "Data Science × AI Engineering",
-      "h.title": "Building AI you can <em>trust</em>.",
+      "h.eyebrow": "AI Engineering × Data Science",
+      "h.title": "Aya <em>Tlijani</em>.",
       "h.explore": "Explore my work",
       "h.talk": "Let's talk",
       "h.cv": "Download CV",
@@ -537,8 +537,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       /* NAV */
 
-      "h.eyebrow": "Data Science × Ingénierie IA",
-      "h.title": "Construire des IA <em>dignes de confiance</em>.",
+      "h.eyebrow": "Ingénierie IA × Data Science",
+      "h.title": "Aya <em>Tlijani</em>.",
       "h.explore": "Découvrir mes projets",
       "h.talk": "Discutons",
       "h.cv": "Télécharger mon CV",
