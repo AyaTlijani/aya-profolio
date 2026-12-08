@@ -436,3 +436,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--violet);outline-off
  .hero .art::after{background:linear-gradient(180deg,rgba(247,244,253,0) 55%,var(--bg) 100%)}
  .hero .w{padding-top:calc(78vw - 10px)}
 }
+
+/* hero: the illustration is composed with empty space on the left for the text,
+   so show it whole (no heavy wash), keep the desk and the cat, and only soften the text side */
+@media(min-width:821px){
+ .hero{min-height:0;height:min(56.3vw,100vh);max-height:none;padding:68px 0 0;align-items:center}
+ .hero .art{top:0;background-size:cover;background-position:85% 100%;background-color:#b7a8f3}
+ .hero .art::after{background:radial-gradient(ellipse 55% 70% at 20% 52%,rgba(247,244,253,.72) 0%,rgba(247,244,253,.45) 45%,rgba(247,244,253,0) 75%),linear-gradient(0deg,var(--bg) 0%,rgba(247,244,253,0) 10%)}
+ .hero .lead{color:#3a3058}
+ .hero .eb{color:#3a3058}
+ .hero .eb::after{background:rgba(58,48,88,.3)}
+}
